@@ -136,7 +136,7 @@ do not duplicate the long PV derivation. No new analysis is implied by this prop
 - Original `main` baselines and Overleaf are unchanged. Original export files are
   retained verbatim; addressing text does not resolve a thread in Overleaf.
 
-## Supervisor feedback
+## Supervisor feedback (2026-11-17 export)
 
 Export inventory: 14 open comment threads and eight tracked changes. Original
 files are in [reviews/overleaf-comments](../reviews/overleaf-comments/).
@@ -420,3 +420,45 @@ on origin before edit. Bibliography and assets unchanged. Clean-source LaTeX/
 BibTeX compile passed (6 pages), no unresolved references/citations or overfull
 boxes; one underfull table-spacing warning. Commit f0bb769 pushed to origin/main;
 working tree clean. User can pull into Overleaf. Standard read-only policy resumes.
+
+## Shane review awareness, 2026-11-30
+
+Requested main-paper pull bbc45f0 -> 683df98 (main, clean). Export
+2026-11-30T02-03-00Z: 22 open threads/3 tracked changes, including 15 Shane
+threads (one positive note), six older Chris threads and one Reg thread.
+All Shane anchors located in current source: 13 unique after whitespace
+normalisation; generic C009/C011 anchors located using section/line context.
+No manuscript edits or review-folder moves.
+
+Storage structure approved and implemented on 2026-11-30:
+reviews/overleaf-comments/{main-paper,supplement}/<original UTC export timestamp>/.
+The 17 and 30 November main-paper exports are now sibling review rounds; the
+newer export is no longer nested inside the older one. All seven export files
+and two existing Finder metadata files were preserved byte-for-byte (SHA256
+comparison before/after). Empty obsolete wrapper directories were removed.
+See [review index](../reviews/README.md) for source references and future imports.
+Original exports remain Git-ignored; this checklist retains dispositions.
+Short IDs vary across exports: identify round plus ID, and use stable thread IDs
+across rounds. Disappearing threads are not automatically resolved.
+
+| Round | ID | Stable thread | Proposed response (not implemented) |
+|---|---|---|---|
+| 2026-11-30T02-03-00Z | C001 | 6b0cc27c9c6f127b4c000001 | Make tilt the subject of regional variability and environmental associations. |
+| 2026-11-30T02-03-00Z | C002 | 6b0cc2b2a44c635aee000001 | Explain regional-climatology motivation and scientific gap. |
+| 2026-11-30T02-03-00Z | C003 | 6b0cc2cd727f1c5be9000001 | Explain estimator in plain terms before/instead of Delta name in abstract. |
+| 2026-11-30T02-03-00Z | C004 | 6b0cc4235b33494a9a000001 | Remove redundant abstract closing limitation; keep necessary scope in discussion. |
+| 2026-11-30T02-03-00Z | C005 | 6b0cc4b420d9722529000001 | Replace velocity-defined population jargon with a specific regional tilt question. |
+| 2026-11-30T02-03-00Z | C006 | 6b0cc4d1f06819355a000001 | Remove internal ESP-paper note; preserve scientific citations. |
+| 2026-11-30T02-03-00Z | C007 | 6b0cc5bc208b9e0798000001 | Explain velocity-based centres describe rotating flow and provide geometry/rotation at depth; avoid claiming exclusivity. |
+| 2026-11-30T02-03-00Z | C008 | 6b0cc645d959ed3815000001 | Delete calendar-year/26-complete-years clarification; retain exact dates. |
+| 2026-11-30T02-03-00Z | C009 | 6b0cc6860454524722000001 | Avoid undefined population in Model; rephrase/delete or move scope qualification. |
+| 2026-11-30T02-03-00Z | C010 | 6b0cc71426ad143046000001 | Fix unmatched parenthesis; remove Overleaf editor URL from publication prose. |
+| 2026-11-30T02-03-00Z | C011 | 6b0cc92a3f923513dc000001 | Positive feedback; no requested change. |
+| 2026-11-30T02-03-00Z | C012 | 6b0cc9bb87720716c1000001 | Depth criteria select targeted subsets without changing magnitude-defined PV classes. |
+| 2026-11-30T02-03-00Z | C013 | 6b0cca3d7f74a30fb1000001 | Explain whole-eddy bootstrap resampling with replacement, repeated 5,000 times, preserving qualifying days together. |
+| 2026-11-30T02-03-00Z | C014 | 6b0ccad18b0d31313b000001 | Reduce repetitive defensive contrast clauses; integrate necessary scope limits directly. |
+| 2026-11-30T02-03-00Z | C017 | 6b0cd318e016ca6071000001 | Replace stilted interpretation sentence with direct language. |
+
+Reg C016 questions zonal-shear interpretation after additional tests.
+Keep separate from Shane editorial feedback; beta causation is not established
+by this review and no new analysis was performed. Originals remain unchanged.

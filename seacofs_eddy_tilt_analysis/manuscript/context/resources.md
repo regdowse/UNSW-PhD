@@ -119,7 +119,14 @@ topic JSON files. Independent derived products:
 
 ## Supervisor feedback and backups
 
-Original export: [2026-11-17T02-58-08Z](reviews/overleaf-comments/Mesoscale%20Eddy%20Vertical%20Tilt%20in%20the%20East%20Australian%20Current-%20Climatology%20and%20Polarity-Depe/2026-11-17T02-58-08Z/).
+Review exports are grouped by manuscript and UTC export timestamp; see the
+[review index](reviews/README.md). The latest main-paper export is
+[2026-11-30T02-03-00Z](reviews/overleaf-comments/main-paper/2026-11-30T02-03-00Z/comments-2026-11-30.md),
+reviewed against main-paper commit `683df98`. It contains 22 open threads and
+three tracked changes, including 15 comments from Shane. Proposed responses
+are recorded in the revision checklist; manuscript text remains unchanged.
+
+Original export: [2026-11-17T02-58-08Z](reviews/overleaf-comments/main-paper/2026-11-17T02-58-08Z/).
 Its Markdown and `comments.json` contain 14 open threads and eight tracked
 changes; the export reports zero stale anchors. All 14 selected passages were
 verified to occur exactly once in the checked paper source. The eight tracked

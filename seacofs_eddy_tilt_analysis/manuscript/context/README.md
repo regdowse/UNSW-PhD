@@ -11,7 +11,7 @@ merged the paper revision into `main`; originals are retained under the
 - [Analysis usage](workflow/README.md): notebooks, configurations, caches and generated reports.
 - [Analysis decisions/history](workflow/workflow_review.md), [implementation plan](workflow/implementation_plan.md)
   and [figure source map](workflow/info.md).
-- [Supervisor exports](reviews/overleaf-comments/): original files, retained unchanged and Git-ignored.
+- [Supervisor reviews](reviews/README.md): dated export index and storage instructions; original exports are retained unchanged and Git-ignored.
 - [Backups](backups/README.md): original source/PDF/ZIP snapshots and their status.
 
 ## Manuscript workflow

@@ -48,3 +48,10 @@ again applies to both text checkouts.
 Keep exported supervisor comments and original backups unchanged. Record comment
 dispositions in [checklist.md](checklist.md); an addressed item does not resolve its
 Overleaf thread. Keep routine workflow notes here rather than adding more logs.
+
+Store each comment export in its own
+`context/reviews/overleaf-comments/<main-paper|supplement>/<UTC export timestamp>/`
+folder. Preserve all exported filenames and contents, and keep later rounds beside
+earlier ones. The [review index](../reviews/README.md) records dates and manuscript
+references. Identify comments by round and short ID; use the stable JSON thread
+ID when comparing rounds. Original export payloads remain Git-ignored.
