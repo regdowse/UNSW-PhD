@@ -21,6 +21,7 @@ import pv
 import census
 import census_plots
 import dominance_plots
+import population_plots
 
 KEYS = ['Eddy','Day']
 REGIMES = ['planetary','mixed','topographic','unclassified']
@@ -118,19 +119,20 @@ def tables(data,settings):
     return pd.DataFrame(rows),pd.DataFrame(directions)
 
 
-def plot_pv_roses(data,grid,config,census_config):
+def plot_pv_roses(data,grid,config,census_config,return_metadata=False):
     selection=data[data.valid_pv_direction & np.isfinite(data.log_PV_grad_mag)].copy()
     # The displayed roses live in model-grid x/y, not geographic east/north.
     offset=np.degrees(grid.angle)
     edges=config['plot']['pv_log_magnitude_edges'];edges=[-np.inf]+edges[1:-1]+[np.inf]
     r=census_config['regions'];f=config['plot']
-    fig,_=census_plots.rose_plot(selection,grid,mag='log_PV_grad_mag',theta='PV_grad_theta',
+    fig,metadata=census_plots.rose_plot(selection,grid,mag='log_PV_grad_mag',theta='PV_grad_theta',
         mag_bins=edges,frac=f['figure7_rose_size_factor'],direction_offset=offset,
         shelf_offset=r['shelf_extension_km'],lon_split=r['longitude_split_deg'],
         lat_split=r['latitude_split_deg'],legend_title=r'log$(|\nabla PV|)$',rtick_flag=False,
         cmaps=['Oranges','Purples'],map_norm_factor=f['figure7_map_normalisation'],show=False,
+        radial_tick_steps=f['figure7_radial_tick_steps'],
         figsize=f['figure7_size_inches'],region_bins=census.region_grid(grid,r))
-    return fig
+    return (fig,metadata) if return_metadata else fig
 
 
 def run(config_path=None):
@@ -168,10 +170,12 @@ def run(config_path=None):
         figures={'pv_gradient_rose':plot_pv_roses(data,grid,config,cc),
                  'beta_dom_map':dominance_plots.plot_map(data,grid,settings)}
     with plt.style.context('seaborn-v0_8-whitegrid'):
-        figures.update(topo_plan_ratio=dominance_plots.plot_distribution(data,grid,settings),
-                       plan_dom_rose=dominance_plots.plot_planetary(planetary,grid,settings))
-    with plt.rc_context(matplotlib.rcParamsDefault):
-        figures['topo_dom_dtheta']=dominance_plots.plot_topographic(topographic,grid,settings)
+        figures['topo_plan_ratio']=dominance_plots.plot_distribution(data,grid,settings)
+    population_options=config['plot']['population_figures']
+    figures['plan_dom_rose'],_=population_plots.population_figure(
+        planetary,grid,config,population_options,'planetary')
+    figures['topo_dom_dtheta'],_=population_plots.population_figure(
+        topographic,grid,config,population_options,'topographic')
     out=Path(config['output_dir']);out.mkdir(parents=True,exist_ok=True)
     figure_dir=Path(config['figure_dir']);figure_dir.mkdir(parents=True,exist_ok=True)
     for name,fig in figures.items():
@@ -248,11 +252,14 @@ def run(config_path=None):
         '- 9: original three-panel distribution/category/magnitude layout; axes expand to include '
         'the unsmoothed distribution instead of hiding tails. Zero-component ratios are not logged.',
         '- 10: deep planetary-dominated days only, with the water-depth and directional criteria '
-        'above. Original map/rose layout. Radial limits expand only where necessary to '
-        'avoid clipping counts. Green/magenta arrows are circular mean PV/tilt directions.',
+        'above. Maps above count roses in a compact 2x2 layout; a/b AE, c/d CE. '
+        'Angular bins are selected automatically per polarity; radial limits fit each rose. '
+        'Green/magenta arrows are circular mean PV/tilt directions.',
         '- 12: shallow topographic-dominated days only, with the water-depth and directional '
         'criteria above. AE map/relative rose (a/b), CE map/relative rose (c/d). '
-        'Roses show polarity-specific percentages by tilt-distance class. Zero is each '
+        'Maps above count roses in a compact 2x2 layout; angular bins selected automatically '
+        'per polarity. Roses show eddy-day counts by tilt-distance class, with 200-count '
+        'radial ticks and independent limits. Zero is each '
         "day's PV-gradient bearing; positive angles are clockwise. Magenta arrows show "
         'circular mean relative tilt bearings, with fixed display length. No longitude '
         'split is plotted; the numerical tables retain the longitude groups. '
@@ -269,7 +276,7 @@ def run(config_path=None):
     (out/'report.md').write_text('\n'.join(lines)+'\n')
     try:revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=path.parent,text=True).strip()
     except (OSError,subprocess.CalledProcessError):revision=None
-    dependencies=[__file__,dominance_plots.__file__,pv.__file__,pv.kernels.__file__,pv.pv_plots.__file__,
+    dependencies=[__file__,dominance_plots.__file__,population_plots.__file__,pv.__file__,pv.kernels.__file__,pv.pv_plots.__file__,
                   census.__file__,census_plots.__file__]
     manifest=dict(created_utc=datetime.now(timezone.utc).isoformat(),config=config,
         config_file=pv.identity(path),pv_config=pv.identity(config['pv_config']),

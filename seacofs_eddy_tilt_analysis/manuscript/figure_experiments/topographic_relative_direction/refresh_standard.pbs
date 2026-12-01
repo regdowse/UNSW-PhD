@@ -1,0 +1,13 @@
+#!/bin/bash
+#PBS -N topo_standard
+#PBS -l select=1:ncpus=1:mem=12gb
+#PBS -l walltime=00:30:00
+#PBS -j oe
+#PBS -o /home/z5297792/UNSW-PhD/seacofs_eddy_tilt_analysis/manuscript/figure_experiments/topographic_relative_direction/standard_run.log
+set -e
+cd /home/z5297792/UNSW-PhD/seacofs_eddy_tilt_analysis/manuscript
+export MPLBACKEND=Agg
+export MPLCONFIGDIR=/tmp/topo-standard-${PBS_JOBID}
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+/home/z5297792/myenv310/bin/python /home/z5297792/UNSW-PhD/seacofs_eddy_tilt_analysis/manuscript/figure_experiments/topographic_relative_direction/refresh_standard.py

@@ -1,0 +1,8 @@
+{
+  "dominance_config": "../../pv_dominance/dominance.json",
+  "angular_bin_width_deg": 15,
+  "magnitude_edges_km": [0, 10, 20, 30, 40, null],
+  "combined_size_inches": [14, 4],
+  "split_size_inches": [12, 8],
+  "dpi": 600
+}

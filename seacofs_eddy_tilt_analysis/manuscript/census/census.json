@@ -45,6 +45,11 @@
       8
     ],
     "figure6_rose_size_factor": 2.4,
+    "figure6_radial_tick_steps": {"AE": 100, "CE": 100},
+    "figure6_offshore_reference": {
+      "AE": {"bearing_deg": -45, "round_to": 100},
+      "CE": {"bearing_deg": 135, "round_to": 100}
+    },
     "figure6_display_rotation_deg": -20
   }
 }

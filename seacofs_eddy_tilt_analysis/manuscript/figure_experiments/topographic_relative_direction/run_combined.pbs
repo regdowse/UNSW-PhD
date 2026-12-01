@@ -1,0 +1,12 @@
+#!/bin/bash
+#PBS -N topo_layout
+#PBS -l select=1:ncpus=1:mem=8gb
+#PBS -l walltime=00:30:00
+#PBS -j oe
+set -e
+cd /home/z5297792/UNSW-PhD/seacofs_eddy_tilt_analysis/manuscript/figure_experiments/topographic_relative_direction
+export MPLBACKEND=Agg
+export MPLCONFIGDIR=/tmp/topo-layout-${PBS_JOBID}
+export OMP_NUM_THREADS=1
+export OPENBLAS_NUM_THREADS=1
+/home/z5297792/myenv310/bin/python -u render_combined.py > combined_run.log 2>&1

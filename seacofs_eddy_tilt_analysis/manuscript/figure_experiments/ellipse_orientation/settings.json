@@ -1,0 +1,10 @@
+{
+  "summary_dir": "../../controls/outputs",
+  "controls_config": "../../controls/controls.json",
+  "size_inches": [9, 3],
+  "line_width": 1.7,
+  "line_alpha": 1.0,
+  "interval_width": 0.8,
+  "band_alpha": 0.10,
+  "dpi": 600
+}

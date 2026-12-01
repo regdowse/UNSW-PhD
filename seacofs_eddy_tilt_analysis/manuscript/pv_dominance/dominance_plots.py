@@ -80,7 +80,7 @@ def plot_map(data, grid, settings):
     axs[1].tick_params(axis='y',labelleft=False)
     ax0.set_ylabel('y (km)')
     cb=fig.colorbar(m,ax=axs[:2],location='right',shrink=.8)
-    cb.set_label(r'Mean $\log(|\beta_t|/|\beta_p|)$')
+    cb.set_label(r'Mean $\ln(|\overline{\boldsymbol{\beta}}_t|/|\overline{\boldsymbol{\beta}}_p|)$')
 
     h=np.where(grid.mask_rho,grid.h/1e3,np.nan)
     m2=ax2.contourf(grid.X_grid,grid.Y_grid,h,levels=10,cmap='Greys_r',zorder=2)
@@ -121,15 +121,14 @@ def plot_distribution(data, grid, settings):
 
     ticks=list(ax.get_xticks())+[-t,t]
     labels=[f'{x:g}' if abs(x)>t else '' for x in ax.get_xticks()]+[
-        rf'$-\log({DOMINANCE_FACTOR:g})$',rf'$\log({DOMINANCE_FACTOR:g})$']
+        rf'$-\ln({DOMINANCE_FACTOR:g})$',rf'$\ln({DOMINANCE_FACTOR:g})$']
     ax.set_xticks(ticks,labels)
 
     xmin,xmax=ax.get_xlim(); trans=ax.get_xaxis_transform()
     ax.text((xmin-t)/2,.96,'Planetary',transform=trans,ha='center',va='top')
     ax.text(0,.96,'Mixed',transform=trans,ha='center',va='top')
-    ax.text((t+xmax)/2,.96,'Topographic',transform=trans,ha='center',va='top')
-    ax.set(xlabel=r'Log ratio between topographic and planetary beta magnitude' '\n'
-                  r'$\log(|\beta_t|/|\beta_p|)$',ylabel='Population (%)',
+    ax.text((t+xmax)/2-.06*(xmax-xmin),.96,'Topographic',transform=trans,ha='center',va='top')
+    ax.set(xlabel=r'$\ln(|\overline{\boldsymbol{\beta}}_t|/|\overline{\boldsymbol{\beta}}_p|)$',ylabel='Population (%)',
            xlim=(v.min(),v.max()))
     ax.legend(frameon=False,loc='upper right')
 
@@ -153,7 +152,8 @@ def plot_distribution(data, grid, settings):
         patch.set_facecolor(cols[c]); patch.set_alpha(.5)
     for med in bp['medians']: med.set_color('k')
 
-    ax3.set_xticks(centres,[r'$|\beta_p|$',r'$|\beta_t|$',r'$|\nabla PV|$'])
+    ax3.set_xticks(centres,[r'$|\overline{\boldsymbol{\beta}}_p|$',
+                           r'$|\overline{\boldsymbol{\beta}}_t|$',r'$|\nabla\mathrm{PV}|$'])
     ax3.set_ylabel('PV gradient magnitude')
     ax3.set_yscale('log')
 

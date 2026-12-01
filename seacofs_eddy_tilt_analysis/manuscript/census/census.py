@@ -245,18 +245,20 @@ def plot_direction(data, per, settings):
     return fig
 
 
-def plot_regional(data, grid, config):
+def plot_regional(data, grid, config, return_metadata=False):
     settings = config['plot']
     regions = config['regions']
     mag_bins = [np.inf if v is None else v for v in settings['magnitude_bins_km']]
-    fig, _ = plots.rose_plot(data, grid, mag_bins=mag_bins,
+    fig, metadata = plots.rose_plot(data, grid, mag_bins=mag_bins,
             frac=settings['figure6_rose_size_factor'],
             direction_offset=settings['figure6_display_rotation_deg'],
             lat_split=regions['latitude_split_deg'], lon_split=regions['longitude_split_deg'],
             shelf_offset=regions['shelf_extension_km'], show=False,
             legend_title='tilt dist. (km)', region_bins=region_grid(grid, regions),
+            radial_tick_steps=settings['figure6_radial_tick_steps'],
+            offshore_reference=settings['figure6_offshore_reference'],
             figsize=settings['figure6_size_inches'])
-    return fig
+    return (fig,metadata) if return_metadata else fig
 
 
 def file_identity(path):

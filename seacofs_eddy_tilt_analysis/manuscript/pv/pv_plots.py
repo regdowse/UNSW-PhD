@@ -210,7 +210,7 @@ def plot_gradient_examples(
                    f"net/local = {net/local_mean:.2f}" if local_mean > 0
                    else f"{row.Cyc}{int(row.Eddy)}, day {int(row.Day)}")
         ax.plot([], [], color="limegreen", lw=3,
-                label=rf"mean $|\nabla q|={net:.2e}$ m$^{{-2}}$ s$^{{-1}}$")
+                label=rf"Inner-core mean $|\nabla\mathrm{{PV}}|={net:.2e}$ m$^{{-2}}$ s$^{{-1}}$")
         ax.set_axisbelow(True)
         ax.grid(True)
         if legend:

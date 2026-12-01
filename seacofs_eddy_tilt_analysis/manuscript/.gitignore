@@ -1,7 +1,18 @@
 **/outputs/
-tests/
+tests/*
+!tests/test_*.py
 figures/
-figure_experiments/
+figure_experiments/**
+!figure_experiments/**/
+!figure_experiments/**/*.py
+!figure_experiments/**/settings.json
+!figure_experiments/**/*.md
+!figure_experiments/**/*.pbs
+!figure_experiments/**/evidence/*.csv
+!figure_experiments/**/evidence/*.csv.gz
+!figure_experiments/**/evidence/*.json
+# Local recovery copies are not maintained experiment entry points.
+figure_experiments/**/previous/
 text/
 
 context/reviews/overleaf-comments/

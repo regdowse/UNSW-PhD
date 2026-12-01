@@ -1,39 +1,40 @@
 # Resources
 
-Recorded 2026-11-17 (Australia/Sydney). Repository snapshots below were checked
-read-only through GitHub. They are review starting points, not a claim that those
-revisions produced the current dataset. Update this map when a review baseline changes.
+Updated 2026-12-01 (Australia/Sydney). Text checkouts below were inspected locally;
+main paper last pulled on request 2026-12-01. No automatic fetch was performed. Older pipeline identities are dated evidence, not a fresh remote check
+or proof of the dataset-producing revision. Update when a review baseline changes.
 
 ## Text and code repositories
 
 | Resource | Repository / entry point | Checked `main` revision |
 |---|---|---|
-| Main paper | [Tilting-of-Mesoscale-Ocean-Eddies-in-The-Tasman-Sea](https://github.com/regdowse/Tilting-of-Mesoscale-Ocean-Eddies-in-The-Tasman-Sea), `agujournaltemplate.tex` | `67ddd6d4e31866d1afb40003cb8b673b502012bc` |
-| Supplementary manuscript | [seacofs_eddy_dataset_modular](https://github.com/regdowse/seacofs_eddy_dataset_modular), `main.tex`, `references.bib`, `Figures/` | `44623fb2404e47a1b8d6f498f5c7c88f6bcb7bc7` |
+| Main paper | [Tilting-of-Mesoscale-Ocean-Eddies-in-The-Tasman-Sea](https://github.com/regdowse/Tilting-of-Mesoscale-Ocean-Eddies-in-The-Tasman-Sea), `agujournaltemplate.tex` | `38d1bb78e0f06e52ae2050eacbd6d33abc62e5c0` (pulled 2026-12-01) |
+| Supplementary manuscript | [seacofs_eddy_dataset_modular](https://github.com/regdowse/seacofs_eddy_dataset_modular), `main.tex`, `references.bib`, `Figures/` | `f0bb769faf2d09c798f42260c6e85d29f4f96eaa` (local reference) |
 | Dataset pipeline | [ocean-eddy-pipeline](https://github.com/regdowse/ocean-eddy-pipeline), `README.md`, `config/local.yaml`, `src/seacofs_eddy_dataset/` | `f95e42b33a8e30318f119a8bff74f041c1a2a780` |
-| Local analysis/workspace | [UNSW-PhD](https://github.com/regdowse/UNSW-PhD), `seacofs_eddy_tilt_analysis/manuscript/` | `ded6021` at context organisation; working-tree changes are separate |
+| Local analysis/workspace | [UNSW-PhD](https://github.com/regdowse/UNSW-PhD), `seacofs_eddy_tilt_analysis/manuscript/` | `6ae03db` before this handoff update; working-tree changes are separate |
 
 Local workspace: `/home/z5297792/UNSW-PhD`.
 
 - [Manuscript analysis](..): `/home/z5297792/UNSW-PhD/seacofs_eddy_tilt_analysis/manuscript/`.
-- Current public-pipeline checkout: `/home/z5297792/ocean-eddy-pipeline/`, clean
-  `main` at `f95e42b33a8e30318f119a8bff74f041c1a2a780`. Configuration:
+- Maintained public-pipeline checkout: `/home/z5297792/ocean-eddy-pipeline/`, previously
+  checked at `f95e42b33a8e30318f119a8bff74f041c1a2a780` (historical review, not
+  revalidated in this handoff). Configuration:
   `/home/z5297792/ocean-eddy-pipeline/config/local.yaml`.
-- [Older local pipeline source](../../../seacofs_eddy_dataset_modular/):
-  `/home/z5297792/UNSW-PhD/seacofs_eddy_dataset_modular/`.
-  Its [configuration](../../../seacofs_eddy_dataset_modular/config/local.yaml) and
-  [core code](../../../seacofs_eddy_dataset_modular/src/seacofs_eddy_dataset/core/)
-  are available for comparison. This folder is part of the UNSW-PhD workspace,
-  not a separate Git checkout of the supplementary manuscript.
+- The old workspace pipeline folder `UNSW-PhD/seacofs_eddy_dataset_modular/` was
+  removed on 2026-11-26. Legacy-required functions are frozen under
+  `seacofs_eddy_tilt_analysis/legacy_analysis/legacy_seacofs_eddy_dataset_modular_functions/`.
+  Its README records provenance. It is a reference for legacy workflows, not a
+  runtime dependency of independent manuscript code.
 - Main-paper editing checkout: `manuscript/text/main-paper/`.
 - Supplementary-text editing checkout: `manuscript/text/supplement/`.
-  These are independent Git repositories; the paper checkout is clean on `main`
-  at `70e1b2daed87ddac15116bdb71a757f43e9601a2`, fetched and fast-forwarded
-  on user request on 2026-11-23. It is a read-only reference under the current
-  manuscript workflow; previous review baselines are historical records.
-  The supplement checkout is on `main` at
-  `3c211760c70a61c11b0876a3cb8c66fd963639dc` (last fetched 2026-11-23; already up to date).
-  The supplement was not updated in the 2026-11-23 paper-only pull.
+  These are independent Git repositories. Main paper is clean on `main` at
+  `38d1bb78e0f06e52ae2050eacbd6d33abc62e5c0`, fetched/fast-forwarded on user request
+  2026-12-01; supplement is clean on `main` at
+  `f0bb769faf2d09c798f42260c6e85d29f4f96eaa` (local check 2026-12-01).
+  Both are read-only references. Later Overleaf edits are not assumed synchronised.
+  Figure 11 image and prior numerical/wording corrections were verified in this
+  revision. Current terminology/final-supervisor suggestions are pending; see the
+  revision checklist.
   `manuscript/text/` is ignored by the
   enclosing analysis repository. Both live on shared storage. Never keep the
   sole editing checkout in node-local `/tmp`.
@@ -43,11 +44,13 @@ Review branches: [paper](https://github.com/regdowse/Tilting-of-Mesoscale-Ocean-
 See the [checklist](revision/checklist.md) for publication status and commit IDs.
 Compiled review PDFs and validation records belong in `context/revision/outputs/`
 (ignored). Paper compilation uses XeLaTeX; the supplement uses pdfLaTeX,
-with Katana module `texlive/20220321`. The local font configuration adds TeX's
-OpenType directory for the paper class's STIX fonts.
+with Katana module `texlive/20220321`. The isolated Figure 11 review build supplies
+a review-local fontconfig file pointing to TeX's OpenType directory for STIX fonts;
+do not assume a global account font configuration exists.
 
-The supplementary **text repository** and local **pipeline-code folder** share
-the name `seacofs_eddy_dataset_modular`; always identify which one is intended.
+The supplementary **text repository** shares its name with the removed old
+workspace pipeline folder. Always distinguish text, frozen legacy subset and
+maintained upstream pipeline.
 Current remote HEAD alone is insufficient to establish historical producing code.
 
 ### Producing-stack evidence checked during review
@@ -82,8 +85,8 @@ operations, while any final provenance statement should retain the qualification
 
 ## Analysis and writing evidence
 
-All paths in this table resolve to local topic folders. Each has a notebook,
-JSON settings, Python code and an `outputs/` folder containing numerical tables,
+Most entries below are standard topic workflows with notebook, JSON settings,
+Python code and an `outputs/` folder containing numerical tables,
 `report.md` and a provenance manifest. Final PNG figures are centralised in
 `manuscript/figures/` (Git-ignored); topic runs no longer export figure PDFs.
 Manuscript/latexdiff PDFs and the text repositories retain their separate locations.
@@ -94,7 +97,7 @@ Manuscript/latexdiff PDFs and the text repositories retain their separate locati
 | 3 | [Tilt method](../tilt_method/) | [report](../tilt_method/outputs/report.md) |
 | 4–6 | [Census](../census/) | [report](../census/outputs/report.md) |
 | 7–10, 12 | [PV dominance](../pv_dominance/) | [report](../pv_dominance/outputs/report.md) |
-| 11 | [Background flow](../background/) | [report](../background/outputs/report.md) |
+| 11 | [Layer-mean experiment](../figure_experiments/zonal_shear_tilt/README.md), using [background](../background/) outputs | [tracked evidence](../figure_experiments/zonal_shear_tilt/evidence/) and [interpretation](workflow/experiments.md#zonal-shear-and-shared-eastward-tilt-figure-11) |
 | 13–16 | [Controls](../controls/) | [report](../controls/outputs/report.md) |
 | 17 | [Composites](../composites/) | [report](../composites/outputs/report.md) |
 
@@ -108,6 +111,12 @@ The output manifests record source/config/code hashes and run revisions; those
 identities, not the current workspace HEAD alone, establish what each run used.
 Outputs are Git-ignored local artifacts. Figures 1 and the extra post-composite
 figure were excluded from recreation as agreed.
+
+Figure 11 has a later accepted experiment override; the original background
+report describes the earlier surface-contrast figure. Reproduce the accepted PNG
+with `figure_experiments/zonal_shear_tilt/reproduce.py`. Trackable source/settings,
+checks and a small frozen derived snapshot now accompany the experiment. Full
+source datasets and the reference grid remain external. See the experiment README.
 
 Source dataset: `/srv/scratch/z5297792/SEACOFS_26yr_eddy_dataset_modular/`;
 processed surface table, saved tilt and confirmed profiles are configured in the
@@ -124,7 +133,8 @@ Review exports are grouped by manuscript and UTC export timestamp; see the
 [2026-11-30T02-03-00Z](reviews/overleaf-comments/main-paper/2026-11-30T02-03-00Z/comments-2026-11-30.md),
 reviewed against main-paper commit `683df98`. It contains 22 open threads and
 three tracked changes, including 15 comments from Shane. Proposed responses
-are recorded in the revision checklist; manuscript text remains unchanged.
+are recorded in the revision checklist. That feedback review did not edit the
+manuscript; the user subsequently implemented Figure 11 changes in `47ea804`.
 
 Original export: [2026-11-17T02-58-08Z](reviews/overleaf-comments/main-paper/2026-11-17T02-58-08Z/).
 Its Markdown and `comments.json` contain 14 open threads and eight tracked
@@ -166,4 +176,5 @@ seacofs_eddy_dataset_v1.0.0.zip, 672,582,360 bytes, server MD5
 f5975036bc7ea4311541333633d02e6e. Size matches the prepared final package;
 no download/content re-audit performed. Dataset is now published, superseding
 earlier reserved-DOI/upload-pending notes. Main-paper Open Research statement
-needs the user to replace its processed-dataset archive-pending wording.
+was updated by the user: checked main-paper `47ea804` cites the published dataset.
+Earlier archive-pending instructions are historical.

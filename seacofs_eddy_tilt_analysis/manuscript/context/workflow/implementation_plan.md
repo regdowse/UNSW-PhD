@@ -3,7 +3,9 @@
 Layout: each analysis has its own folder; census code/config/notebook are in
 `census/`, with generated files in `census/outputs/`. Paths in this plan are
 relative to `manuscript/`. Planning Markdown is stored in `context/`. Automated
-checks share `tests/`, which is Git-ignored as requested.
+checks share `tests/`; test source is trackable as of the 2026-12-01 handoff update.
+This is the historical implementation plan; current state and Figure 11 overrides
+are in context/README.md and workflow/info.md.
 
 Build one topic at a time. Keep Python calculations separate from short notebooks.
 Use JSON settings, CSV results, figures and concise Markdown reports.

@@ -1,10 +1,74 @@
 # Manuscript coordination
 
-Current stage: coordinated paper and supplementary-text drafts prepared on
-`revision/analysis-refresh-2026-11-17` in each text repository. Publication and
-validation status are recorded in the revision checklist. The user subsequently
-merged the paper revision into `main`; originals are retained under the
-`pre-analysis-refresh-2026-11-17` tags and original feedback exports.
+Current-state check: **2026-12-01** (Australia/Sydney). Scope: manuscript and its
+analyses. Historical review branches and pre-refresh tags remain recovery points;
+the current text references are the local `main` checkouts listed in resources.
+
+## Read first in a new session
+
+1. This page and the applicable `AGENTS.md`: purpose, current state and permissions.
+2. [Resources](resources.md), then only the relevant [figure source map](workflow/info.md)
+   and [analysis usage](workflow/README.md).
+3. [Experiment register](workflow/experiments.md) for the question, rationale,
+   evidence and status of substantive investigations, including unselected work.
+4. For writing/comment review, [Overleaf workflow](revision/overleaf_workflow.md)
+   and the relevant items in the [revision checklist](revision/checklist.md).
+5. [Reproducibility](workflow/reproducibility.md) before regenerating products.
+   Consult historical decisions only as needed, not as a prerequisite for every task.
+
+## Current state and next steps
+
+- Figures 2–17 have independent manuscript workflows. Figure 11 now has an accepted
+  experimental override: layer-mean zonal contrast, combined map, signed zonal tilt
+  relationship. See the [Figure 11 record](workflow/experiments.md#zonal-shear-and-shared-eastward-tilt-figure-11).
+  **The original background workflow still produces the previous surface-contrast
+  figure.** Use the documented override; a normal background run can overwrite it.
+- Approved figure refresh executed and validated 2026-12-01: current-paper
+  Figures 3/8/9/16 have consistent PV/log notation; Figure 11b now uses
+  purple–white–teal with white at zero. PNGs are in `figures/`; text repositories
+  remain untouched, so user upload is pending. Figure 3 uses “Inner-core mean”
+  without a colon; Figure 9 has only the mathematical x-label and its Topographic
+  heading moved left. Targeted renderer and checks: [analysis usage](workflow/README.md).
+- Main paper pulled on user request 2026-12-01: **`38d1bb7`**. Recent substantive
+  corrections and style edits are now checked against actual source, including
+  Figure 11 numbers/image and the Roughan/composite comparisons. See
+  [review status](revision/checklist.md#current-shane-and-final-supervisor-review-2026-12-01).
+- Supplement local reference: `f0bb769`, checked locally 2026-12-01 without fetching.
+- Controls figure selection (2026-12-01): combined
+  `figures/eddy_tilt_control_twin_axes.png` replaces both separate structure PNGs.
+  Latest 16-image ZIP: `figures/manuscript_figures_2026-12-01_updated_v3.zip`.
+  Old separate PNGs are preserved outside `figures/`. This is an accepted override;
+  ordinary `controls.py` still emits the old pair. See the experiment register.
+- Latest stored supervisor export: main paper, 2026-11-30T02-03-00Z, 22 open
+  threads/3 tracked changes. Stored review state is historical, not live Overleaf
+  state. Reg C016 has now received analysis; other proposals need case-by-case review.
+- Current figure discussion: user chose eddy-day counts throughout the manuscript,
+  independently fitted radial limits for visibility, and automatic angular-bin
+  selection for both Figures 10/12 (including the formerly fixed Figure 12).
+  Figures 5/6/7 now have radial axes behind bars; Figure 6 adds D1 reference rays
+  (AE 1000 at −45°, CE 800 at 135°). Coastal tick gaps are 100 in Figure 6,
+  500 AE/1000 CE in Figure 7; original limits and offshore sizing/normalisation
+  retained. Figure 11's colour bar is closer; Figure 13 has bold a) tags and
+  normal-weight depths. Direct refresh/checks are in `census/refresh_rose_figures.py`
+  and the existing Figure 11/13 generators; no new experiment folders.
+  User accepted and promoted 2×2 Figures 10/12, with maps
+  above roses, original a/b AE and c/d CE tags, no plot titles, expanded legends
+  and reduced height, with matching soft outlines and closer colour bars; available
+  as `figures/plan_dom_rose.png` and `figures/topo_dom_dtheta.png`;
+  see [experiment record](workflow/experiments.md).
+  Standard dominance generation now uses `pv_dominance/population_plots.py` and
+  settings in `dominance.json`; exact approved PNG reproduction verified.
+  Text repositories remain untouched; user upload/manuscript verification pending.
+- Active text task: final-supervisor readiness review. Introduce broad, understandable
+  descriptions of the PV environments before study-defined dominance labels,
+  especially in key points/abstract. Retain precise definitions in Methods.
+  Continue Shane's preference for concrete prose and specific, proportionate
+  qualifications. Remaining suggestions are pending user implementation: terminology,
+  a few generic phrases, missing abstract space, Text S1 grammar/editor URL and a
+  caption typo. No new science or wholesale rewrite is requested.
+- No new science task or data rebuild is pending merely because this handoff exists.
+  Resume the user's next request using these records; do not automatically pull,
+  compile, regenerate caches or resolve review threads.
 
 - [Resources](resources.md): text/code repositories, revision snapshots and analysis outputs.
 - [Revision checklist](revision/checklist.md): one checklist for both manuscripts and supervisor feedback.
@@ -29,11 +93,22 @@ dataset-producing version. The main paper should match the agreed analysis
 definitions and refreshed figures/numerical outputs. Discuss substantive
 discrepancies before changing science or interpretation.
 
-The user approved the proposed revision scope and accepted all pending tracked
-suggestions. Preserve the original exports and record dispositions in the revision
-checklist; an addressed item does not resolve its Overleaf thread. The user will
-handle figure presentation changes. Discuss further substantive scientific changes.
+Earlier revision approvals apply to their dated scope, not all future suggestions.
+Preserve original exports and record dispositions in the revision checklist; an
+addressed item does not resolve its Overleaf thread. Analysis figure changes may
+be implemented when requested; text-repository assets remain under user control.
 
 Final figure PNGs go to the Git-ignored `manuscript/figures/` folder. Numerical
 tables, reports and manifests stay in `manuscript/<topic>/outputs/`. Use those current reports rather than copying
-historical numbers from the workflow notes. No additional progress log is needed.
+historical numbers from workflow notes. Selected small evidence snapshots can be
+tracked alongside an experiment when documented; large outputs remain ignored.
+
+## Maintain this context as work evolves
+
+Agents should update these existing documents after material decisions, experiment
+runs, accepted figures, requested pulls and manuscript reviews. The user authorised
+this ongoing maintenance on 2026-12-01. Keep this page short and current; put
+evidence and rationale in the linked records. Distinguish suggestions, implemented
+code, executed/validated results, user acceptance and manuscript verification.
+Replace stale statements rather than adding contradictory updates. Do not create
+another progress log or rely on access to an earlier chat.

@@ -1,0 +1,13 @@
+{
+  "raw_summary": "../../controls/outputs/structure_bins.csv",
+  "normalised_summary": "../../controls/outputs/structure_normalised_bins.csv",
+  "controls_config": "../../controls/controls.json",
+  "size_inches": [10, 6],
+  "raw_ylim": [0, 55],
+  "normalised_ylim": [0, 0.45],
+  "normalised_alpha": 0.65,
+  "normalised_linewidth": 1.1,
+  "normalised_markersize": 3,
+  "normalised_linestyle": "-.",
+  "dpi": 600
+}

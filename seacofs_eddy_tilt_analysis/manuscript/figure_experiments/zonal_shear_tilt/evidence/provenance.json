@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "preserved_utc": "2026-11-30T23:34:46.908659+00:00",
+  "source_run_created_utc": "2026-11-17T00:30:30.087477+00:00",
+  "source_run_git_revision": "29deab0821633eb9c1c9b9aaf5b6f8b1d9aa59cb",
+  "source_input": {
+    "path": "background/outputs/members.parquet",
+    "bytes": 2206074,
+    "sha256": "baf903c15a940b3d61324450fe3784829deacceb7ef92aacdde70a032fb122e1"
+  },
+  "source_manifest": {
+    "path": "background/outputs/manifest.json",
+    "bytes": 63337,
+    "sha256": "0e7ebe648454e583fb7bf1a90d2df5462d5eedf5007245079f643c02b29d1051"
+  },
+  "grid": {
+    "path": "/srv/scratch/z3533156/26year_BRAN2020/outer_avg_01461.nc",
+    "bytes": 2575487692,
+    "sha256": "4389249ad9a1be545129bd853e70dff5d9dafee83c5d5525fdbca67011cafaee"
+  },
+  "source_versions": {
+    "python": "3.10.8 (main, Dec  5 2022, 10:38:26) [GCC 12.2.0]",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "netCDF4": "1.7.3",
+    "matplotlib": "3.10.7"
+  },
+  "description": "Selected 91-day cohort and saved numerical summaries. Preserves row order. Derived evidence, not an independent rebuild or raw dataset archive.",
+  "settings": {
+    "path": "figure_experiments/zonal_shear_tilt/settings.json",
+    "bytes": 615,
+    "sha256": "0dce16c71fe7cd14bb34c3545f68a53cd815c9190f6981bc876e232dacd0f671"
+  },
+  "artifacts": [
+    {
+      "path": "figure_experiments/zonal_shear_tilt/evidence/bin_comparison.csv",
+      "bytes": 6351,
+      "sha256": "bc2a82ff558f2fd938792a3f7051d4684bcfcd22f902250bbd91e7e75f949c15"
+    },
+    {
+      "path": "figure_experiments/zonal_shear_tilt/evidence/flow_summary.csv",
+      "bytes": 3448,
+      "sha256": "f5d4045946a670706bcd069545fce5b35dd1589dee726b0abbed527959e04edd"
+    },
+    {
+      "path": "figure_experiments/zonal_shear_tilt/evidence/members.csv.gz",
+      "bytes": 573723,
+      "sha256": "9ca6036afe34a9bc64bd4d4fbe35b90d32fef0e568de6f8083cc9a592d30d8ad"
+    },
+    {
+      "path": "figure_experiments/zonal_shear_tilt/evidence/sample_summary.csv",
+      "bytes": 293,
+      "sha256": "f751928f58fe698eb5d4af277279cf31eb6a7e72b8b05fc357267f723294734c"
+    },
+    {
+      "path": "figure_experiments/zonal_shear_tilt/evidence/surface_bins.csv",
+      "bytes": 3101,
+      "sha256": "5d76a9016c4d76a618bb6afc2a69a4393f8835e53c907f7731c16e26e76d9551"
+    }
+  ],
+  "accepted_figure_sha256": "373be9da0388a5d1f744b49cf9403910a2ddd8614c6d5c1e5f92cd120d51b3b5"
+}

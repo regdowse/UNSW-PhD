@@ -1,19 +1,29 @@
 # Coordinated manuscript revision
 
-Latest local revision (2026-11-18): land-cell region fallback verified for exactly
-one eddy-day. Paper table corrected and Figure 7 refreshed on
-`revision/region-assignment-2026-11-18`; approved and pushed to `main` as
-`cbd1c3e37d160708063fbfeed64da543d8154eed`. Awaiting Overleaf pull confirmation. Review the
-[cumulative Git diff](outputs/review/main-paper.diff) or
-[review note](outputs/review/main-paper-review.md). Baseline remains `0f173bb`.
-See [verification](outputs/region-fix/verification.json) and workflow review for
-the full-source comparison, 51 passing tests and completed notebook refresh.
+Current check: 2026-12-01. Main paper `main` was pulled on user request from
+`47ea804` to **`38d1bb78e0f06e52ae2050eacbd6d33abc62e5c0`** (clean). Supplement local
+reference remains `f0bb769`; it was not fetched. This review prepares the main
+paper for the final supervisor's feedback, with emphasis on accessible terminology
+and Shane's concern about repetitive, generic or overly qualified prose.
 
-Status: coordinated revision drafts prepared on 2026-11-17, following user approval.
-Both text repositories use `revision/analysis-refresh-2026-11-17`; publication and
-validation status are recorded below. This is the single working checklist for the
-main paper, supplement and supervisor feedback.
-Repository locations and starting revisions: [resources.md](../resources.md).
+[Resources](../resources.md) records references; [context README](../README.md)
+records current priorities. The user implements text changes; no manuscript edits,
+new compilation or push was performed. Historical branch/approval records below
+apply only to their dated revisions.
+
+## Figure 11 manuscript follow-up
+
+- [x] `38d1bb7` contains the accepted PNG, byte-identical to the layer-mean experiment.
+- [x] Results now correctly describe 0–200 minus 200–500 m, with **0.0250 AE /
+  0.0237 CE m/s** medians; original numerical and “surface” mistakes are fixed.
+- [x] AE/CE bin values, brief surface sensitivity, plural confidence intervals,
+  velocity units and range dashes verified in the new revision.
+- [x] Discussion 4.1 contains the specific climatological/fixed-layer limitation.
+- [ ] Live status of Reg C016 in Overleaf remains unverified; source changes do not
+  establish thread resolution.
+
+Scientific context and reproduction:
+[experiment register](../workflow/experiments.md#zonal-shear-and-shared-eastward-tilt-figure-11).
 
 ## Working rules
 
@@ -23,10 +33,11 @@ version are identical. Align the main paper with agreed analyses and current
 outputs. Bring substantive code/text discrepancies and proposed structural
 changes back for discussion before implementation.
 
-The user approved the proposed flow and text corrections, accepted all pending
-tracked suggestions, and reserved figure presentation changes for their own work.
-Preserve original exports and backups. Edit review branches only; merging and
-Overleaf synchronisation remain separate actions.
+Earlier flow/text approvals are historical. The current rule is read-only text
+review: user edits paper/supplement; agent proposes evidence-based changes. Pull
+only on request; isolated review copies only when requested. Analysis figures can
+be changed within the user-authorised scope. Preserve original exports/backups.
+See overleaf_workflow.md for the comment-to-evidence review procedure.
 
 ## Read-only review
 
@@ -421,6 +432,185 @@ BibTeX compile passed (6 pages), no unresolved references/citations or overfull
 boxes; one underfull table-spacing warning. Commit f0bb769 pushed to origin/main;
 working tree clean. User can pull into Overleaf. Standard read-only policy resumes.
 
+## Current Shane and final-supervisor review (2026-12-01)
+
+Baseline for verification: paper **`38d1bb7`**, compared against `47ea804` and the
+2026-11-30T02-03-00Z export. This replaces the earlier pending per-passage notes;
+accepted recommendations are now assessed against actual source. Original exports
+remain unchanged and no live thread status is assumed.
+
+- **C001–C005, C007–C009, C012–C014, C017:** proposed clarifications/deletions are
+  present, including plain-language estimator/bootstrap explanations, study-group
+  names, direct alignment-score interpretation and removal of repetitive endings.
+- **C006:** drafting note removed; user also added Dowse2026ESP to the observational
+  tilt citations. The existing ESP methods citation remains.
+- **C010 partially addressed:** parentheses are fixed, but the Overleaf editor URL
+  remains and the sentence says “Text S1 ... describe”. Propose plain
+  `Supporting Information Text~S1 describes ...` without the editor URL.
+- **C011:** positive feedback, no edit required.
+- Broader accepted style edits verified: abstract framework ending removed;
+  planetary result tail shortened; composite opening/conclusion simplified;
+  Discussion 4.1 repeated compatibility sentence removed; 4.2 now includes the
+  109/108 degree PV-relative comparison; 4.3 physical interpretation, Roughan
+  magnitude comparison and diagnostic limitations updated; Conclusion generic
+  “regional basis” sentence removed. User deliberately omitted the composite
+  shared-data sentence; do not automatically restore it.
+
+### Terminology discussion, 2026-12-01 continuation
+
+User accepted the proposed key points describing deep water with weak topographic
+influence versus shallower water with stronger topographic influence, with
+deep-to-surface stated in the first directional key point. Do not reintroduce the
+formal dominance labels in these introductory descriptions. Corresponding abstract
+and Methods replacements were proposed in conversation; implementation remains
+unverified at the unchanged local paper reference `38d1bb7`.
+
+User explicitly accepted retaining **mixed**, explained in Methods as “when neither
+contribution is at least twice the other”. Prefer “mixed-category eddy-days” where
+needed, not “mixed eddies”. Current composite code and caption were checked: both
+use magnitude-defined mixed at all depths, not the complement of depth-selected
+dominant populations. Plain-language summary and remaining small corrections are
+next for discussion. No manuscript source has been edited.
+
+Continuation: the user proceeded past the plain-language-summary proposal
+(describe deep water versus shallower areas near continental slopes and seamounts)
+and explicitly approved deleting the Introduction's “providing regional examples…”
+tail and the conceptual-caption sentence beginning “The diagram represents…”.
+These are agreed suggestions, not manuscript-verified edits. Remaining small
+corrections are the abstract space, Text S1/editor URL, tilt-direction caption
+grammar and the shallow-topographic results' seamount wording.
+
+PV notation discussion (proposed; implementation unverified): retain local
+`\pmb g` and core-averaged `\overline{\pmb g}` in Section 2.4; explicitly define
+`\nabla\mathrm{PV}` in subsequent text/figures as shorthand for the core-averaged
+estimate, and `|\nabla\mathrm{PV}|` as its magnitude. Then harmonise bearing notation
+in Section 2.5/captions and magnitude notation in the controls result. Proposed
+opening-equation correction removes the literal equality `g = nabla_h PV`, since
+the diagnostic omits `nabla_h zeta / h`; component definitions remain unchanged.
+User explicitly rejected adding “environmental” before “PV gradient” in this text;
+retain this writing preference (see overleaf_workflow.md). Figure-source audit
+also found `mean |nabla q|` in pv/pv_plots.py; other relevant plots use nabla PV.
+The user subsequently authorised the figure changes; execution is recorded below.
+
+Figure-label audit against actual paper PNGs at `38d1bb7`: Figure 3
+(`pv_measurement_demo.png`, current paper numbering) uses “mean |nabla q|” for
+the magnitude of the averaged vector; replace q with PV and avoid implying mean
+local magnitude. Figure 8 (`beta_dom_map.png`) uses unspecified log on its colour
+bar; Figure 9 (`topo_plan_ratio.png`) uses unspecified log on its ratio axis and
+factor-two tick labels. Use ln and match Methods' core-averaged component symbols.
+Figure 16 (`env_tilt_control.png`) already has log10 and nabla PV; only upright PV
+formatting is needed for typographic consistency. Figure 12's zero-angle label
+already uses upright nabla PV. Figure 1 also uses nabla PV. This audit does not
+constitute regeneration or a new scientific review of those figures.
+
+User accepted replacing “target-population water depth” with the general
+definition: “The Gaussian-weighted mean water depth across the surface core is
+denoted by $\overline h$.” This is not solely a selection variable: retain local
+`h` in cellwise PV calculations and `\overline h` for representative core-mean
+depth. Applying the deep/shallow criteria is one use. Manuscript implementation
+remains unverified.
+
+Logarithm convention explicitly retained by the user in the continuation:
+natural log (`\ln`) for the topographic/planetary magnitude ratio, with thresholds
+`\pm\ln 2`; base 10 (`\log_{10}`) for PV-gradient magnitude in the controls analysis.
+Do not convert the dominance plots or thresholds to base 10. Keep the base explicit
+in equations and axis labels; surrounding prose can use “log-transformed” after
+definition. PV figure notation updates were subsequently authorised and executed.
+
+**Figure refresh — implemented, executed and validated 2026-12-01:** current-paper
+Figures 3, 8, 9, 11 and 16 regenerated into `figures/`, using the amended standard
+plot helpers and Figure 11 experiment renderer. User selected “Inner-core mean”
+without a colon for Figure 3; Figure 9's Topographic heading moves left by 6% of
+the x-span and its xlabel is the mathematical expression only. Figure 11b uses
+purple `#762A83` / white / teal `#018571`, with a 257-entry lookup table placing
+white exactly at zero; original symmetric 98th-percentile limits retained.
+Figures 8/9 use ln and core-averaged component symbols; Figure 16 uses upright PV.
+
+Reproduction: `figure_experiments/notation_refresh/reproduce.py --promote`, with
+the myenv310 environment/command documented in workflow/README.md. Saved PV
+cache/input identities validated; example magnitudes/arrow scales, dominance
+counts, controls fit coefficients and both Figure 11 bootstrap comparisons agree
+with saved evidence. All 51 existing tests passed; changed Python syntax and
+`git diff --check` passed. All 284 protected files (including numerical topic
+outputs, text repositories and unrelated canonical PNGs) unchanged. Figure 11
+panels a/c remain pixel-identical to the paper reference; revised images visually
+checked. Outputs/input/code/settings hashes are in the ignored refresh manifest.
+No cache rebuild, manuscript-repository edits, commit or push. **User upload and
+manuscript verification remain pending.**
+
+### Remaining recommendations (original review; see decisions above)
+
+Figure 10/12 replacements accepted and promoted on 2026-12-01 after rose review:
+canonical `figures/plan_dom_rose.png` and `figures/topo_dom_dtheta.png` now contain
+the compact 2×2 count layouts. Standard generation integrated through
+`pv_dominance/population_plots.py`; exact approved-image reproduction and six
+dominance tests passed. Original panel references remain valid; captions can state
+that radii are eddy-day counts. Text repositories were not edited; user upload and
+manuscript verification remain pending.
+
+Subsequent direct consistency changes accepted/executed: Figures 5/6/7 radial
+axes/labels behind bars; Figure 6 coastal gaps 100 plus D1 raw-count references
+(AE 1000 at −45°, CE 800 at 135°); Figure 7 coastal gaps 500 AE/1000 CE, without
+offshore references. Original limits and offshore sizing/normalisation preserved.
+Figure 6 reference rays also have perpendicular T-shaped end caps. Figure 11
+colour bar tightened with map aspect preserved, and panel c's y-axis ticks,
+tick labels and label moved right; combined Figure 13
+has bold a) labels and regular-weight depths. Canonical PNGs and standard helpers
+or accepted override generators updated. All 51 tests passed; saved directions,
+PV-cache compatibility, raw/normalised summaries and Figure 11 bootstrap estimates
+checked unchanged. Latest 16-image bundle:
+`figures/manuscript_figures_2026-12-01_updated_v3.zip` (contents hash-verified).
+No new experiment folder, cache rebuild, text-repository change, commit or push.
+
+User specifically flagged possible reviewer confusion about Figure 10 points on
+the shallow side of the 3000 m isobath. Classification uses Gaussian-weighted
+inner-core mean depth, so a qualifying deep-planetary day's centre can have local
+depth <3000 m. The caption checked at `38d1bb7` already states that the local
+isobath need not coincide with footprint-mean depth selection. Retain that
+explanation; proposed clearer replacement for its final sentence: “The depth
+criterion uses the Gaussian-weighted mean depth across the inner core, so selected
+eddy centres can lie over local depths shallower than 3000~m.” No new manuscript
+edit or centre-depth count audit was performed.
+
+1. Introduce the study-defined dominance labels through broad physical descriptions
+   before formal definitions. Key points/abstract currently use “deep planetary-
+   dominated” and “shallow topographic-dominated” without explanation. Prefer
+   descriptions of relatively weak versus prevailing topographic **PV-gradient
+   contributions** there; retain precise names after Methods defines them.
+   Do not equate factor-two component dominance with negligible/strong dynamical
+   effects, universal eddy types or immutable whole-track categories. Classify days.
+2. Add one short lead-in to the Methods classification: these are study-defined
+   categories based on the relative planetary/topographic contributions, followed
+   by the existing factor-two and depth rules. The Introduction can motivate the
+   physical contrast without introducing another taxonomy or new thresholds.
+3. Plain-language summary: replace “surrounding planetary and topographic
+   environment” with an explanation in terms of Earth's rotation and seafloor
+   shape, as appropriate to the paragraph's claims.
+4. Remaining local style examples: conceptual-schematic caption's “rather than an
+   additional measurement or a tested causal model”; Introduction's “providing
+   regional examples against which a population description can be considered”.
+   Keep specific scientific limits; avoid a blanket purge of negative statements.
+5. Small fixes: missing space in abstract `column.We`; C010 `describe`/editor URL;
+   caption `Magenta arrows shown mean` -> `show mean`; consider “including
+   seamounts” instead of `features e.g. seamounts` in shallow-topographic results.
+
+Static checks on the pulled source: no missing included images, undefined/duplicate
+reference labels or undefined bibliography keys. Figure 11 SHA matches the accepted
+image. No LaTeX compilation or exhaustive literature/number re-audit was performed.
+User wants final-supervisor readiness, not an unrequested broad rewrite. Next:
+agree accessible early terminology and remaining small corrections; user applies.
+
+### Ongoing writing preference from Shane's C014
+
+Prefer concrete findings and physical explanations. Avoid stock “framework / organise
+/ modify its expression” summaries, repeated result–compatibility–generic disclaimer
+paragraph endings, and qualifications explaining what the reader already sees in
+reported percentages. State a necessary limitation once where it affects interpretation,
+using the actual missing measurement/design rather than a generic causality warning.
+Read whole paragraphs before adding sentences to avoid repetition. These preferences
+apply to future agent suggestions as well as manuscript review; they are not an
+instruction to remove precise units, selections, sign conventions or uncertainty.
+
 ## Shane review awareness, 2026-11-30
 
 Requested main-paper pull bbc45f0 -> 683df98 (main, clean). Export
@@ -459,6 +649,8 @@ across rounds. Disappearing threads are not automatically resolved.
 | 2026-11-30T02-03-00Z | C014 | 6b0ccad18b0d31313b000001 | Reduce repetitive defensive contrast clauses; integrate necessary scope limits directly. |
 | 2026-11-30T02-03-00Z | C017 | 6b0cd318e016ca6071000001 | Replace stilted interpretation sentence with direct language. |
 
-Reg C016 questions zonal-shear interpretation after additional tests.
-Keep separate from Shane editorial feedback; beta causation is not established
-by this review and no new analysis was performed. Originals remain unchanged.
+Reg C016 prompted the completed 2026-11-30 zonal-shear experiment. The user accepted
+the layer-mean figure; manuscript verification and remaining corrections are
+tracked at the top of this checklist. AE/CE behaviour differs and beta causation
+is not established. This is separate from Shane editorial feedback; original
+exports remain unchanged and live thread resolution is unverified.

@@ -1,0 +1,16 @@
+{
+  "dominance_config": "../../pv_dominance/dominance.json",
+  "size_inches": [9.0, 8.8],
+  "height_ratios": [1.15, 1.0],
+  "row_spacing": 0.02,
+  "column_gap_inches": 0.12,
+  "radial_peak_headroom": {"planetary": {"CE": 0.05}, "topographic": {"CE": 0.05}},
+  "radial_tick_step_overrides": {"topographic": 200},
+  "style": "seaborn-v0_8-whitegrid",
+  "colourbar_gap_fraction": 0.04,
+  "colourbar_width_fraction": 0.05,
+  "dpi": 600,
+  "preview_dpi": 160,
+  "radial_unit": "eddy_day_count",
+  "angular_binning": "automatic_per_polarity"
+}

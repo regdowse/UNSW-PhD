@@ -10,6 +10,74 @@ This document records the investigation and decisions. Historical planning-only
 statements below are superseded by the current implementation status here.
 
 
+## Current handoff and Figure 11 decision (2026-12-01)
+
+The user requested a maintained handoff focused on manuscript and its analyses,
+including substantive unselected experiments. Agents should update existing
+context after material work without a separate request; scientific and manuscript
+permissions remain unchanged. Current state is in context/README.md, scientific
+experiment context in experiments.md, and reproduction prerequisites/checks in
+reproducibility.md. Scientific tests and experiment source/settings are now trackable;
+large artifacts and original review exports remain ignored.
+
+Figure 11's accepted 2026-11-30 override uses U(0–200)−U(200–500), combined AE/CE
+map and signed zonal tilt. Surface contrast is a supporting sensitivity. Rationale,
+statistics, CE qualification, input identities and checked manuscript status are
+in experiments.md and the experiment README/evidence; dated surface-contrast
+results below remain historical. Reproduction from tracked evidence is available
+without ignored experiment intermediates. Standard background code was not changed
+and still emits the old figure. Update the source map before assuming canonical
+promotion integrates a generator. No cache rebuild or manuscript edit is required
+for this handoff. Do not infer beta causation from the absence of a common increase.
+
+## Rose binning and experimental layouts (2026-12-01)
+
+The user explicitly wants angular bins optimised for each distribution; differing
+AE/CE widths are acceptable. Do not impose common angular bins to standardise
+counts/probabilities. User explicitly requested the existing automatic sample-size
+selector for both Figures 10 and 12. Current trials use AE 10°/CE 15° in Figure 10
+and AE 10°/CE 10° in Figure 12; the former fixed 15° Figure 12 trial is superseded.
+The selector is a sample-size heuristic, not formal distribution-shape optimisation.
+Standard Figures 10/12 now use the accepted automatic-bin generator in
+`pv_dominance/population_plots.py`, called by `dominance.run` with settings under
+`dominance.json: plot.population_figures`. Radial units/scales
+and angular-bin selection are separate decisions. User subsequently chose
+**eddy-day counts** throughout the manuscript, with each rose's radial limit fitted
+independently just above its peak for visibility. Panels d in both trials have
+5% minimum headroom above their peaks, rounded to nice count limits. Keep original panel identities
+(a/b AE map/rose, c/d CE map/rose) when arranging maps above roses. Percentages in
+Results may still describe the same samples; changing to unique-eddy counting was
+not requested. User accepted the revised counts-based 2×2 Figures 10/12; both were
+promoted into `figures/` and integrated into standard generation. Manuscript-repository
+upload is still the user's task.
+Current Figure 6 offshore roses retain counts; Figure 7 offshore roses are already
+peak-normalised. A common probability scale differs from equal-peak scaling.
+Experiments and acceptance/validation evidence are recorded in experiments.md.
+
+Direct consistency changes approved/executed 2026-12-01: radial axes/labels behind
+bars in Figures 5/6/7; Figure 6 coastal tick gaps 100, and raw-count reference rays
+behind D1 (AE 1000 at −45° from north, CE 800 at 135°), with small perpendicular
+T-shaped endpoint caps behind the bars. Rays use the existing
+offshore common radial scale (932); a reference can extend beyond that inset's
+unframed limit without rescaling its bars. Figure 7 coastal gaps 500 AE/1000 CE;
+no offshore reference, existing peak normalisation retained. Figure 6's counts
+are not Figure 7's denominators. All coastal limits retained. Source parameters
+are in census.json/dominance.json and census_plots.py; the direct refresh script
+and output manifest document reproduction/checks. Figure 11's colour bar is
+anchored to the map edge with aspect preserved; panel c's y ticks, tick labels
+and axis label are on the right. Combined Figure 13 uses bold a)
+tags followed by normal-weight depth titles. No new analysis or experiment folder.
+
+Manuscript clarification explicitly retained at the user's request (2026-12-01):
+“deep planetary” requires Gaussian-weighted inner-core mean depth >=3000 m,
+not local depth beneath the eddy centre. Selected centres can therefore lie over
+local depths <3000 m, on the shallower side of the plotted isobath. This is not a
+relaxed selection threshold or a classification error. Retain the mean/local
+distinction when reviewing map captions and Methods; the reverse can also occur
+for the shallow-topographic group. Current Figure 10 caption at `38d1bb7` already
+notes that the local isobath need not coincide with footprint-mean selection;
+more direct wording about centre locations is proposed, not manuscript-verified.
+
 ## Legacy dataset-code cleanup (2026-11-26)
 
 At the user's request, removed the old `UNSW-PhD/seacofs_eddy_dataset_modular/`

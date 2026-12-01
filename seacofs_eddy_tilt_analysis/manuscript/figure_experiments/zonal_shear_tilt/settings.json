@@ -1,0 +1,18 @@
+{
+  "members": "../../background/outputs/members.parquet",
+  "flow_summary": "../../background/outputs/flow_summary.csv",
+  "sample_audit": "../../background/outputs/sample_audit.csv",
+  "source_manifest": "../../background/outputs/manifest.json",
+  "primary_window_days": 91,
+  "shear_edges_ms": [-0.06, -0.04, -0.02, 0.0, 0.02, 0.04, 0.06, 0.08, 0.10, 0.12, 0.14, 0.16],
+  "bootstrap_replicates": 5000,
+  "seed": 42,
+  "minimum_eddies_for_interval": 20,
+  "plot": {
+    "style": "seaborn-v0_8-whitegrid",
+    "size_inches": [12.5, 4.2],
+    "colour_percentile": 98.0,
+    "dpi": 600,
+    "preview_dpi": 160
+  }
+}

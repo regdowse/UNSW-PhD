@@ -19,7 +19,21 @@ All topics save final figures as **PNG only** in `manuscript/figures/`, set by
 `figure_dir: "../figures"` in each topic JSON. The folder is Git-ignored. Existing
 Figure 1 is copied there from the paper repository; it has no analysis generator.
 Tables, `report.md` and `manifest.json` remain in each topic's `outputs/` folder.
-Each run replaces its PNGs and topic outputs; copy both to retain a run. Generated
+
+Approved 2026-12-01 notation/palette refresh (current paper Figures 3, 8, 9, 11,
+16): `figure_experiments/notation_refresh/reproduce.py` renders just these five
+PNGs from validated existing inputs/saved summaries. Run from manuscript:
+
+```bash
+MPLBACKEND=Agg MPLCONFIGDIR=/tmp/seacofs-manuscript-mpl /home/z5297792/myenv310/bin/python -B figure_experiments/notation_refresh/reproduce.py --promote
+```
+
+Omit `--promote` to keep images only in that script's ignored `outputs/` folder.
+The output manifest records inputs/code/settings, numerical agreement and
+preservation checks. No cache build, text-repository writes or full controls run
+is needed. Source plotting helpers also contain the updated labels for future
+ordinary topic runs; Figure 11 continues to use its separate accepted renderer.
+Ordinary topic runs replace their PNGs and topic outputs; copy both to retain a run. Generated
 artifacts are excluded from Git; source and configuration are tracked.
 
 All summaries use one shared region definition. Primary distributions weight
@@ -28,13 +42,21 @@ eddy-days equally; per-eddy panels remain comparisons. Directions require tilt
 `census/census_plots.py` preserves the original figures' presentation locally;
 future topics should preserve their tagged legacy styles too.
 
+Direct rose styling/reference refresh (2026-12-01):
+`MPLBACKEND=Agg MPLCONFIGDIR=/tmp/seacofs-manuscript-mpl /home/z5297792/myenv310/bin/python -B census/refresh_rose_figures.py`
+regenerates only Figures 5/6/7 using existing inputs and validated PV, preserving
+statistical tables. The standard topic helpers/settings retain these changes.
+Checks include original radial limits, axis/bar layering, reference counts and
+Figure 7 peak normalisation; provenance is in `census/outputs/rose_figure_manifest.json`.
+
 See [implementation_plan.md](implementation_plan.md) for sequence;
 [workflow_review.md](workflow_review.md) records decisions
 and historical differences. The census report is descriptive, not a set of
 independent-observation significance tests.
 
 Layout: one folder per analysis topic (`census/` first); planning and navigation
-Markdown files in `context/workflow/`; automated checks in shared `tests/` (Git-ignored).
+Markdown files in `context/workflow/`; scientific test source in shared `tests/`
+is now trackable (2026-12-01 handoff update). Generated artifacts remain ignored.
 Generated reports remain with their topic's outputs. Run checks from manuscript:
 `python -m unittest discover -s tests -p 'test_*.py' -v`.
 
@@ -52,7 +74,13 @@ PV dominance: run `pv_dominance/dominance.ipynb`, or
 JSON; outputs include Figures 7–10/12, `report.md`, counts, directional summaries,
 map-bin support and an audit. Shared census/PV modules are inside manuscript;
 no legacy functions or old PV caches are used.
-Dominance is magnitude-only. Figures 10/12 additionally select deep planetary
+Dominance is magnitude-only. Figures 10/12 use the accepted 2×2 layout with
+`population_plots.py` and `plot.population_figures` settings: maps above count
+roses, automatic angular bins per polarity, independent radial limits, original
+a/b AE and c/d CE panel identities. The trial renderer delegates to this standard
+helper; ordinary runs retain the accepted figures. Figure-only promotion manifest
+is `pv_dominance/outputs/population_figure_manifest.json` (2026-12-01).
+Figures 10/12 select deep planetary
 (h>=3000 m) / shallow topographic (h<=3000 m) days, respectively; Figures 7–9
 remain all-depth. `water_depth_threshold_m` sets the shared cutoff. The report,
 audit and `depth_selection_counts.csv` show retained/excluded populations without
@@ -77,7 +105,11 @@ Background flow: settings `background/background.json`, notebook
 from manuscript; the notebook or `python background/background.py` validates and
 loads the independent scratch product. A matching interrupted build resumes its
 new partitions; changed scientific inputs/code require a new `product_dir`.
-The primary Figure 11 is in `figures/`. Layer summaries, matched internal 31/61/91-day checks,
+The background workflow emits the previous Figure 11 in `figures/`; the accepted
+2026-11-30 replacement is reproduced with
+`figure_experiments/zonal_shear_tilt/reproduce.py`, not this original renderer.
+See its README and the experiment register before running or promoting figures.
+Layer summaries, matched internal 31/61/91-day checks,
 selection audit and writing report go to `background/outputs/`. This topic uses
 monthly climatological model fields and the shared deep-planetary selection.
 The archive build additionally uses joblib for file-level parallel processing.

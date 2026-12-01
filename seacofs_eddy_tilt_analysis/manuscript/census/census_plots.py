@@ -179,6 +179,7 @@ def windrose_counts(directions_deg, magnitudes, *, mag_bins, dir_bins=None, dir_
 def plot_windrose(ax, df: pd.DataFrame, *, title: str = "", mag_bins=(0, 10, 20, 30, 40, np.inf),
                   colors=None, step=None, rlim=None, mag='TiltDis', theta='TiltDir'):
     """Draw one stacked tilt windrose."""
+    ax.set_axisbelow(True)
 
     if colors is None:
         cmap = "Reds" if df.Cyc.iloc[0] == "AE" else "Blues"
@@ -279,6 +280,8 @@ def rose_plot(
     step=100,
     map_norm_factor=None,
     region_bins=None,
+    radial_tick_steps=None,
+    offshore_reference=None,
     figsize=(20,8)
 ):
     required={"Cyc",mag,theta}
@@ -329,6 +332,7 @@ def rose_plot(
                     edgecolor=(0,0,0,.1))
             bottom+=c[i]
         iax.set_rlim(0,rmax)
+        iax.set_axisbelow(True)
         iax.set_theta_zero_location("N"); iax.set_theta_direction(-1)
         iax.set_xticks([]); iax.set_yticks([]); iax.set_frame_on(False)
         return iax
@@ -340,6 +344,7 @@ def rose_plot(
             ax.set_axis_off()
             return
         ax.set_facecolor(get_bin_color(b,alpha=.25))
+        ax.set_axisbelow(True)
         bottom=np.zeros(k)
         for i in range(len(mag_bins)-1):
             hi=r"$\infty$" if np.isinf(mag_bins[i+1]) else f"{mag_bins[i+1]:g}"
@@ -356,6 +361,14 @@ def rose_plot(
             rticks=np.arange(step,top+step,step)
             ax.set_rticks(rticks)
             ax.set_yticklabels([f"{t:g}" for t in rticks],fontsize=8)
+
+        if radial_tick_steps is not None:
+            # Tick spacing is independent of the inherited radial limits.
+            limits = ax.get_ylim()
+            interval = radial_tick_steps[title[:2]]
+            ax.set_yticks(np.arange(interval, limits[1]+1e-9, interval))
+            ax.set_yticklabels([f'{v:g}' for v in ax.get_yticks()])
+            ax.set_ylim(limits)
 
         ax.set_rlabel_position(135)
         ax.set_theta_zero_location("N"); ax.set_theta_direction(-1)
@@ -424,6 +437,7 @@ def rose_plot(
                 title=f"{cyc}, S{b}",tick_flag=b==2,rtick_flag=rtick_flag
             )
 
+    references = {}
     for p,cyc in enumerate(["AE","CE"]):
         ax=axs[cyc]
 
@@ -451,7 +465,31 @@ def rose_plot(
 
         for b in [3,4,5,6]:
             x0,y0=bin_centers[b]
-            add_windrose(ax,x0,y0,counts[(cyc,b)],colors_cmps[p],rmax_map)
+            inset = add_windrose(ax,x0,y0,counts[(cyc,b)],colors_cmps[p],rmax_map)
+            if b == 4 and offshore_reference is not None:
+                assert map_norm_factor is None, 'Count references require raw-count roses'
+                settings = offshore_reference[cyc]
+                peak = max(counts_raw[(cyc,code)][0].sum(axis=0).max()
+                           for code in [3,4,5,6] if counts_raw[(cyc,code)][0] is not None)
+                quantum = settings['round_to']
+                reference = quantum * (np.floor(peak/quantum)+1)
+                angle = np.deg2rad(settings['bearing_deg'])
+                inset.plot([angle,angle],[0,reference],color='0.4',lw=.8,
+                           zorder=.5,clip_on=False)
+                # A straight cap perpendicular to the reference ray, in the
+                # square inset's display coordinates (not a constant-r arc).
+                radius = .5*reference/rmax_map
+                end = np.array([.5+radius*np.sin(angle), .5+radius*np.cos(angle)])
+                half_cap = .025*np.array([np.cos(angle), -np.sin(angle)])
+                cap = np.vstack([end-half_cap,end+half_cap])
+                inset.plot(cap[:,0],cap[:,1],transform=inset.transAxes,
+                           color='0.4',lw=.8,zorder=.5,clip_on=False)
+                inset.text(angle,reference*1.04,f'{reference:g}',color='0.3',fontsize=10,
+                           ha='right' if cyc=='AE' else 'left',
+                           va='bottom' if cyc=='AE' else 'top',zorder=.5,clip_on=False)
+                assert inset.get_ylim() == (0,rmax_map)
+                references[cyc] = dict(count=float(reference),peak_count=float(peak),
+                                       bearing_deg=settings['bearing_deg'])
 
         for label,x,y in [
             ("S1",220,1300),("S2",120,50),
@@ -483,4 +521,5 @@ def rose_plot(
 
     return fig,{"map_axes":axs,"shelf_axes":small_axes,
                 "counts":counts,"counts_raw":counts_raw,
-                "bin_grid":bin_grid,"rmax_map":rmax_map}
+                "bin_grid":bin_grid,"rmax_map":rmax_map,
+                "offshore_references":references}

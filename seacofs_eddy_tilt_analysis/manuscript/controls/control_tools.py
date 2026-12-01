@@ -18,7 +18,7 @@ SCALE = {'lat': 1., 'abs_Omega': 1e5, 'AR': 1., 'beta': 1., 'log10_PV_grad_mag':
 LABEL = {'abs_Omega': r'$|\Omega|$ ($10^{-5}$ s$^{-1}$)',
          'AR': r'Axis ratio', 'lat': r'Latitude (°N)',
          'beta': r'$\beta$ (m$^{-1}$ s$^{-1}$)',
-         'log10_PV_grad_mag': r'$\log_{10}(|\nabla PV|) \,(\mathrm{m}^{-2}\ \mathrm{s}^{-1})$'}
+         'log10_PV_grad_mag': r'$\log_{10}(|\nabla\mathrm{PV}|) \,(\mathrm{m}^{-2}\ \mathrm{s}^{-1})$'}
 LINESTYLES = ['-', '--', ':', '-.']
 
 
