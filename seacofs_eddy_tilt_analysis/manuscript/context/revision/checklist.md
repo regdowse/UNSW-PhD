@@ -1,8 +1,9 @@
 # Coordinated manuscript revision
 
-Current check: 2026-12-01. Main paper `main` was pulled on user request from
-`47ea804` to **`38d1bb78e0f06e52ae2050eacbd6d33abc62e5c0`** (clean). Supplement local
-reference remains `f0bb769`; it was not fetched. This review prepares the main
+The main paper `main` was pulled on user request on 2026-12-01 from
+`47ea804` to **`38d1bb78e0f06e52ae2050eacbd6d33abc62e5c0`** (clean). The supplement
+was fast-forwarded on user request on 2026-12-02 from `f0bb769` to **`268d454`**
+(clean). This review prepares the main
 paper for the final supervisor's feedback, with emphasis on accessible terminology
 and Shane's concern about repetitive, generic or overly qualified prose.
 
@@ -10,6 +11,67 @@ and Shane's concern about repetitive, generic or overly qualified prose.
 records current priorities. The user implements text changes; no manuscript edits,
 new compilation or push was performed. Historical branch/approval records below
 apply only to their dated revisions.
+
+## AGU Supporting Information format (2026-12-02)
+
+Prepared and validated a review copy from `268d454` in the ignored
+`outputs/agu-supplement-268d454/` directory (`main.pdf`, `overleaf-files.zip`).
+The ZIP contains `main.tex`, `references.bib` and `agutexSI2019.cls`. The class
+came from a public mirror of AGU's 2019 SI template because the publisher's ZIP
+returned HTTP 403. The template uses `apacite`. Adapted citation commands,
+protected the caption citation, and wrapped the matching-distance equation.
+Source comparison confirmed the methods, math, table and BibTeX entries were
+preserved. The 13-page pdfLaTeX build resolved citations and references and Table
+S1 continued on its second page. On 2026-12-02 the user authorised pushing the
+verified `main.tex` and `agutexSI2019.cls` to supplement `origin/main` as `dc5b52f`.
+The user supplied AGU's September 2025 LaTeX ZIP, now kept at
+`outputs/agu-publisher-template/Latex-templates.zip`. Its `agutexSI2019.cls` is
+byte-identical to the earlier class, and its SI template selects `draft,jgrga`.
+The updated `main.tex` follows the publisher's `si_template_2019.tex` and retains
+the existing methods and table blocks verbatim. The rebuild at
+`outputs/agu-publisher-template/build/main.pdf` has identical extracted text on
+all 13 pages apart from the compile timestamp. Pushed to supplement `origin/main`
+as `97a84e7`.
+Submit the SI PDF with the main paper in the same GEMS submission.
+
+Final wording review on request (2026-12-02): fast-forwarded the supplement
+from `97a84e7` to `274a221` (clean). The later edits retain the AGU template.
+Table S1 is listed in the contents and cited once in the Text S1 introduction.
+Proposed: label its role as a settings reference in the introduction and add
+one local pointer to stages 2--6 in the dense surface-fitting section. Keep
+the distinction between shallow acceptance and moving vertical reconstruction,
+and between confirmed profiles and Delta eligibility. Tighten the opening and
+repetitive qualifications, define the centre displacement as $\epsilon$, and fold the
+two informal mesoscale-filter asides into normal prose. `Leys2013` is the only
+citation key in this supplement absent from the locally checked main paper
+`38d1bb7`; carry it into the main paper's supporting-information references if
+it remains absent in the submission revision. No wording changes applied to
+the supplement and no new PDF compiled for this review.
+
+User accepted the proposed opening, Table S1 pointer and mesoscale-filter
+wording. Application and push are deferred at the user's request. When the
+user gives the go-ahead, the scope is supplementary text only. For the final
+supplement pass, apply Shane's original C014 feedback (2026-11-30) to the
+repeated assertion-then-negation construction, with examples in S1.2, S1.3,
+and S1.4--S1.5. Preserve operational distinctions and consolidate qualifications
+where they are already explained, such as confirmed-profile versus Delta
+eligibility. The user agreed with the full proposed supplement pass, with
+$\epsilon$ for the horizontal distance from the VG candidate centre to the
+DOPPIO fitted centre and consistent notation in the screening transform. The
+user specified that $R_c$ should
+retain the ESP term “characteristic radius”, distinct from the mean directional
+peak-speed radius $\bar R$.
+
+The user subsequently authorised applying and pushing the agreed supplement
+edits, including suppression of the AGU draft timestamp. Implemented and pushed
+as `940bfb7` to supplement `origin/main`. The [13-page PDF](outputs/agu-supplement-final/main.pdf)
+compiled without undefined references or overfull boxes. Verified no timestamps,
+page numbering retained, equation and Table S1 source unchanged, and the table
+still continues across two pages. Overleaf pull is pending. Main-paper text was
+outside the editing scope.
+Follow-up `04a2301` restored the original opening paragraph and placed the
+approved detection wording in S1.2. The spacing trial used a separate temporary
+copy. The pushed supplement still uses the template's original line spacing.
 
 ## Figure 11 manuscript follow-up
 

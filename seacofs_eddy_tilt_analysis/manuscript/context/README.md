@@ -33,7 +33,9 @@ the current text references are the local `main` checkouts listed in resources.
   corrections and style edits are now checked against actual source, including
   Figure 11 numbers/image and the Roughan/composite comparisons. See
   [review status](revision/checklist.md#current-shane-and-final-supervisor-review-2026-12-01).
-- Supplement local reference: `f0bb769`, checked locally 2026-12-01 without fetching.
+- Supplement wording and the AGU timestamp footer were finalised on request
+  and pushed, with a detection-paragraph placement correction in `04a2301`. The PDF is linked from the
+  [revision checklist](revision/checklist.md). Overleaf pull is pending.
 - Controls figure selection (2026-12-01): combined
   `figures/eddy_tilt_control_twin_axes.png` replaces both separate structure PNGs.
   Latest 16-image ZIP: `figures/manuscript_figures_2026-12-01_updated_v3.zip`.

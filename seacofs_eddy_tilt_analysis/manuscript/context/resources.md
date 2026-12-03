@@ -1,7 +1,7 @@
 # Resources
 
-Updated 2026-12-01 (Australia/Sydney). Text checkouts below were inspected locally;
-main paper last pulled on request 2026-12-01. No automatic fetch was performed. Older pipeline identities are dated evidence, not a fresh remote check
+Updated 2026-12-02 (Australia/Sydney). The supplement was pulled on request today;
+the main paper was last pulled on request 2026-12-01. Older pipeline identities are dated evidence, not a fresh remote check
 or proof of the dataset-producing revision. Update when a review baseline changes.
 
 ## Text and code repositories
@@ -9,7 +9,7 @@ or proof of the dataset-producing revision. Update when a review baseline change
 | Resource | Repository / entry point | Checked `main` revision |
 |---|---|---|
 | Main paper | [Tilting-of-Mesoscale-Ocean-Eddies-in-The-Tasman-Sea](https://github.com/regdowse/Tilting-of-Mesoscale-Ocean-Eddies-in-The-Tasman-Sea), `agujournaltemplate.tex` | `38d1bb78e0f06e52ae2050eacbd6d33abc62e5c0` (pulled 2026-12-01) |
-| Supplementary manuscript | [seacofs_eddy_dataset_modular](https://github.com/regdowse/seacofs_eddy_dataset_modular), `main.tex`, `references.bib`, `Figures/` | `f0bb769faf2d09c798f42260c6e85d29f4f96eaa` (local reference) |
+| Supplementary manuscript | [seacofs_eddy_dataset_modular](https://github.com/regdowse/seacofs_eddy_dataset_modular), `main.tex`, `references.bib`, `Figures/` | `04a2301177a0c201d7c99f8ca1ec9e962d9e224a` (detection paragraph corrected) |
 | Dataset pipeline | [ocean-eddy-pipeline](https://github.com/regdowse/ocean-eddy-pipeline), `README.md`, `config/local.yaml`, `src/seacofs_eddy_dataset/` | `f95e42b33a8e30318f119a8bff74f041c1a2a780` |
 | Local analysis/workspace | [UNSW-PhD](https://github.com/regdowse/UNSW-PhD), `seacofs_eddy_tilt_analysis/manuscript/` | `6ae03db` before this handoff update; working-tree changes are separate |
 
@@ -30,7 +30,7 @@ Local workspace: `/home/z5297792/UNSW-PhD`.
   These are independent Git repositories. Main paper is clean on `main` at
   `38d1bb78e0f06e52ae2050eacbd6d33abc62e5c0`, fetched/fast-forwarded on user request
   2026-12-01; supplement is clean on `main` at
-  `f0bb769faf2d09c798f42260c6e85d29f4f96eaa` (local check 2026-12-01).
+  `04a2301177a0c201d7c99f8ca1ec9e962d9e224a` (detection paragraph corrected).
   Both are read-only references. Later Overleaf edits are not assumed synchronised.
   Figure 11 image and prior numerical/wording corrections were verified in this
   revision. Current terminology/final-supervisor suggestions are pending; see the
