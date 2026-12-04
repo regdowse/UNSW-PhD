@@ -67,6 +67,16 @@ the previous version. Never infer Overleaf updates from an analysis-folder copy.
 
 ## Test a handoff
 
+The 2026-12-04 full p=0.5 analysis refresh is in scratch at
+`/srv/scratch/z5297792/eddy_tilt_manuscript/refresh_runs/2026-12-04_165336_p05/`.
+`build.pbs` and `execute_notebooks.py` record the job's commands and `myenv310`
+environment. `check_manuscript_p05.py` records the numerical and archive checks.
+`install_manuscript_p05.py` records the copy and packaging procedure. Read
+`submission.json`, `validation.json` and `installation.json` for the input,
+output and archive identities. Individual topics can be rerun from their tracked
+notebooks or Python entry points with the adjacent JSON settings. Review the
+recorded run before replacing outputs or rebuilding caches.
+
 A new session, without the earlier chat, should be able to identify permissions,
 current paper revision and pending corrections, the accepted Figure 11 source,
 its scientific definitions and caveats, external prerequisites and reproduction

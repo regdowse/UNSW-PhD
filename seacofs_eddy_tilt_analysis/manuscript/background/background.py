@@ -8,7 +8,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import matplotlib
-import matplotlib.pyplot as plt
 import netCDF4 as nc
 import numpy as np
 import pandas as pd
@@ -18,7 +17,7 @@ location=str(ROOT/'pv_dominance')
 if location not in sys.path:sys.path.insert(0,location)
 import dominance
 import background_kernels as kernels
-import background_plots
+import zonal_tilt
 
 pv=dominance.pv
 KEYS=['Eddy','Day']
@@ -230,12 +229,30 @@ def run(config_path=None):
     coverage=monthly_coverage(c,audit,product_manifest)
     stats,contrasts=summaries(samples,c)
     primary=c['calculation']['primary_window_days']
-    with plt.rc_context(matplotlib.rcParamsDefault), plt.style.context(c['plot']['style']):
-        fig,colour_limit=background_plots.plot(samples[primary],stats[stats.window_days.eq(primary)],
-            grid,dc['water_depth_threshold_m'],c['plot'])
+    zonal_settings=json.loads((ROOT/'figure_experiments/zonal_shear_tilt/settings.json').read_text())
+    zonal_settings.update(c.get('zonal_tilt', {}))
+    zonal_settings.update(bootstrap_replicates=c['bootstrap_replicates'],seed=c['seed'])
+    zonal_settings['plot'].update(c['plot'])
+    days=samples[primary].assign(**{
+        zonal_tilt.TILT: zonal_tilt.signed_zonal_tilt(samples[primary].TiltDis,
+                                                       samples[primary].TiltDir),
+        'upper_minus_deep_east_ms': samples[primary].u_200 - samples[primary].u_200_500,
+    })
+    contrast_columns={'0_200_minus_200_500':'upper_minus_deep_east_ms',
+                      'surface_minus_200_500':'surface_minus_deep_east_ms'}
+    binned=[]
+    for contrast,column in contrast_columns.items():
+        _,table=zonal_tilt.bin_statistics(days.assign(**{zonal_tilt.SHEAR:days[column]}),zonal_settings)
+        binned.append(table.assign(contrast=contrast))
+    primary_bins=binned[0]
+    fig,colour_limit=zonal_tilt.layer_mean_figure(days,stats[stats.window_days.eq(primary)],
+        primary_bins,grid,zonal_settings,dc['water_depth_threshold_m'],c['plot']['summary_y_margin'])
     out=Path(c['output_dir']);out.mkdir(parents=True,exist_ok=True)
     figure_dir=Path(c['figure_dir']);figure_dir.mkdir(parents=True,exist_ok=True)
-    fig.savefig(figure_dir/f'plan_back_flow.png',dpi=c['plot']['dpi'],bbox_inches='tight')
+    fig.savefig(figure_dir/f'plan_back_flow.png',dpi=zonal_settings['plot']['dpi'],bbox_inches='tight')
+    pd.concat(binned,ignore_index=True).to_csv(out/'zonal_tilt_bins.csv',index=False)
+    days[KEYS+['Cyc',zonal_tilt.TILT,*contrast_columns.values()]].to_csv(
+        out/'zonal_tilt_members.csv',index=False)
     stats.to_csv(out/'flow_summary.csv',index=False);contrasts.to_csv(out/'window_comparison.csv',index=False)
     coverage.to_csv(out/'monthly_coverage.csv',index=False)
     audit.to_csv(out/'sample_audit.csv',index=False)
@@ -257,7 +274,7 @@ def run(config_path=None):
     first=kernels.ORIGIN+pd.Timedelta(days=product_manifest['first_day'])
     last=kernels.ORIGIN+pd.Timedelta(days=product_manifest['last_day'])
     lines=['# Planetary eddies: background flow','',
-        f'Figure 11. Fresh archive build: {product_manifest["archive_days"]:,} continuous daily fields '
+        f'Figure 11. Validated monthly product: {product_manifest["archive_days"]:,} continuous daily fields '
         f'({first.date()}–{last.date()}); monthly climatological means use all archive days, including '
         'days without eddies. Primary: centred 91-day seasonal climatology, weighted by calendar-month '
         'overlap. This is not an event-year running mean; 31/61-day checks use the same monthly fields.','',
@@ -270,7 +287,7 @@ def run(config_path=None):
         'approximation, bounded by surface and bathymetry. Surface denotes the top model level. '
         'Require finite full-layer coverage; do not renormalise partially missing depths. '
         '200–500 m mean = (500 U(0–500) − 200 U(0–200))/300. The primary contrast is '
-        'surface minus 200–500 m zonal velocity, in m/s, not a vertical derivative.','',
+        '0–200 m minus 200–500 m zonal velocity. The surface-minus-deep comparison uses the same days.','',
         f'Pooled eddy-day medians; pointwise 95% CIs resample whole eddy tracks '
         f'({c["bootstrap_replicates"]} draws, seed {c["seed"]} with recorded statistic offsets). '
         'The median of a daily contrast differs from the contrast between layer medians.','',
@@ -278,11 +295,25 @@ def run(config_path=None):
     for row in contrasts.itertuples():
         lines.append(f'- {row.window_days}-day {row.Cyc}: {row.median:.4f} [{row.ci_low:.4f}, {row.ci_high:.4f}]; '
                      f'{row.eddy_days:,} days / {row.eddies:,} eddies; positive fraction {row.positive_fraction:.3f}.')
+    lines+=['','Primary layer contrast and zonal tilt (91-day window):','']
+    for cyc,group in days.groupby('Cyc'):
+        lines.append(f'- {cyc}: {len(group):,} days / {group.Eddy.nunique():,} eddies, '
+                     f'median layer contrast {group.upper_minus_deep_east_ms.median():.5f} m/s.')
+    lines+=['','Zonal tilt medians by supported contrast bin (km, pointwise 95% whole-track CI):','']
+    for table in binned:
+        for row in table[table.interval_shown].itertuples():
+            lines.append(f'- {row.contrast}, {row.Cyc}, [{row.shear_left_ms:.2f}, {row.shear_right_ms:.2f}) m/s: '
+                         f'{row.tilt_median_km:.3f} [{row.ci_low_km:.3f}, {row.ci_high_km:.3f}], '
+                         f'{row.eddy_days:,} days / {row.eddies:,} eddies.')
+    lines+=['','Both contrasts use the same cohort, fixed bins and whole-track resampling. '
+        'Signed zonal tilt is distance times the sine of geographic bearing (positive eastward). '
+        'The primary contrast is plotted. Surface contrast is the sensitivity analysis. '
+        'Full support and intervals are in zonal_tilt_bins.csv and zonal_tilt_members.csv.']
     lines+=['','Internal window checks: window_comparison.csv and window_paired_differences.csv. '
         'Do not select a window for stronger results. These are background-flow descriptions, '
         'not independent observations of shallow/deep eddy propagation or evidence of causation.','',
         f'Original three-panel style retained. Map colours saturate at the shared '
-        f'{c["plot"]["colour_percentile"]:g}th absolute percentile (±{colour_limit:.4f} m/s); '
+        f'{zonal_settings["plot"]["colour_percentile"]:g}th absolute percentile (±{colour_limit:.4f} m/s); '
         'all mapped days remain included. The 3000 m contour shows local bathymetry, while '
         'population selection uses footprint-mean h.','',
         'Tables: flow_summary.csv (layer medians/CIs), window_comparison.csv (daily contrast and '
@@ -308,12 +339,12 @@ def run(config_path=None):
     write_json(out/'manifest.json',dict(created_utc=datetime.now(timezone.utc).isoformat(),config=c,
         config_file=pv.identity(path),dominance_config=dc,dominance_config_file=pv.identity(c['dominance_config']),
         pv_config=pv.identity(dc['pv_config']),census_config=pv.identity(dc['census_config']),
-        tilt=pv.identity(cc['inputs']['tilt']),background_product=product_manifest,
+        zonal_tilt_settings=zonal_settings,tilt=pv.identity(cc['inputs']['tilt']),background_product=product_manifest,
         pv_product=json.loads((Path(pc['product_dir'])/'manifest.json').read_text()),
-        code=[pv.identity(f) for f in [__file__,kernels.__file__,background_plots.__file__,dominance.__file__,pv.__file__,dominance.census.__file__,dominance.census_plots.__file__]],
+        code=[pv.identity(f) for f in [__file__,kernels.__file__,zonal_tilt.__file__,dominance.__file__,pv.__file__,dominance.census.__file__,dominance.census_plots.__file__]],
         git_revision=revision,python=sys.version,numpy=np.__version__,pandas=pd.__version__,
         netCDF4=nc.__version__,matplotlib=matplotlib.__version__))
-    return dict(output_dir=out,figure=fig,statistics=stats,window_comparison=contrasts)
+    return dict(output_dir=out,figure=fig,statistics=stats,window_comparison=contrasts,zonal_tilt_bins=pd.concat(binned,ignore_index=True))
 
 
 if __name__=='__main__':

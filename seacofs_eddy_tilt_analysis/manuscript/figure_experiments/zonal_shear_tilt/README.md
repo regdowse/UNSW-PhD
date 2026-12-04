@@ -25,8 +25,9 @@ MPLCONFIGDIR=/tmp/seacofs-manuscript-mpl /home/z5297792/myenv310/bin/python -B f
 Output: `outputs/figure11_layer_mean.png`, plus a reproduction manifest. No
 canonical figure, topic output or text repository is modified. A separately approved
 promotion copies the PNG to `figures/plan_back_flow.png`; do not automatically copy
-it to the text repository. The ordinary `background/background.py` still produces
-the old Figure 11, so it can overwrite this figure if run afterwards.
+it to the text repository. This renderer reproduces the historical p=1 evidence.
+Run `background/background.py` to regenerate the current Figure 11 and both
+contrast summaries from the active tilt table using the same accepted layout.
 
 The renderer uses tracked `evidence/` and the source run's reference-grid NetCDF,
 whose path and SHA256 are recorded in `evidence/provenance.json`. On another machine

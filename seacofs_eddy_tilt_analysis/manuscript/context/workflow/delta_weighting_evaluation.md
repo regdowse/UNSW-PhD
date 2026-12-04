@@ -16,8 +16,10 @@ plots, Reg indicated satisfaction with p=0.5 and asked about next steps: **accep
 in principle for implementation**. Reg then explicitly authorised updating local
 `/home/z5297792/ocean-eddy-pipeline` code/configuration. That source update is now
 implemented and checked. Reg subsequently authorised completing the active
-computational dataset: p=0.5 final stages are executed and validated. Manuscript
-updates and a new release/version remain pending.
+computational dataset: p=0.5 final stages are executed and validated. The full
+[manuscript analysis refresh](experiments.md#full-p05-manuscript-analysis-refresh-2026-12-04)
+is validated with that dataset. Manuscript text and asset updates and Zenodo
+publication remain pending.
 
 ## Objective and stop point
 
@@ -33,8 +35,8 @@ Zenodo upload/publication remains pending; see the final release record below.
 The original handover's broad population/uncertainty/manuscript-impact programme
 was deferred by the user. Method selection and numerical reproduction do not
 establish a universal optimum or unchanged manuscript conclusions. Exploratory
-products stay in scratch, published p=1 content remains in its archive, and
-manuscript figures/reports/text remain a separate user-directed next step.
+products stay in scratch and published p=1 content remains in its archive.
+The refreshed manuscript figures and reports are available for text review.
 The dataset-run request alone did not authorise publication. Reg subsequently
 authorised release preparation and chose watched Mac publication, recorded below.
 

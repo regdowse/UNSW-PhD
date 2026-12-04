@@ -23,7 +23,7 @@ Current census workflow (Figures 4–6): `census/census.ipynb`, settings in `cen
 Generated figures, CSV tables and writing report: `census/outputs/`.
 The paths below identify legacy source material.
 
-Current surface-PV workflow (Figure 2 and fresh PV covariates): `pv/pv.ipynb`,
+Current surface-PV workflow (Figure 3 and fresh PV covariates): `pv/pv.ipynb`,
 settings in `pv/pv.json`; figures, tables and writing report in `pv/outputs/`.
 
 Current PV-dominance workflow (Figures 7–10/12): `pv_dominance/dominance.ipynb`,
@@ -34,29 +34,23 @@ Maps above count roses; original panel identities, automatic angular bins,
 independent radial limits, shared soft styling. Canonical PNGs promoted and exact
 reproduction checked; text-repository upload remains pending.
 
-Current controls workflow (Figures 13–16): `controls/controls.ipynb`, settings in
-`controls/controls.json`; outputs in `controls/outputs/`.
-Accepted structure-figure override (2026-12-01):
-`figure_experiments/structure_twin_axes/render.py` produces
-`figures/eddy_tilt_control_twin_axes.png` after manual promotion. This single
-combined figure replaces `eddy_tilt_control.png` and `eddy_tilt_control_Rc.png`;
-the old PNGs are archived under that experiment's `previous/separate_controls/`.
-Ordinary controls generation still emits the old pair; integration is pending.
-Manuscript numbering/asset implementation is unverified until a requested pull.
+Current controls workflow (Figures 13–15): `controls/controls.ipynb`, settings in
+`controls/controls.json`; tables and report in `controls/outputs/`. The standard
+run uses `controls/structure_plot.py` for the approved combined Figure 13
+(`eddy_tilt_control_twin_axes.png`). Figures 14 and 15 cover ellipse orientation and
+environment. The earlier separate PNGs are in the historical figure experiment.
 
-Current composites workflow (Figure 17): `composites/composites.ipynb`, settings in
+Current composites workflow (Figure 16): `composites/composites.ipynb`, settings in
 `composites/composites.json`; outputs in `composites/outputs/`.
 
-Current accepted Figure 11 (2026-11-30): layer-mean zonal contrast and signed tilt,
-`figure_experiments/zonal_shear_tilt/reproduce.py`; settings/evidence beside it.
-See that folder's README for numerical checks and rendering without ignored
-intermediates. Background inputs still originate from `background/background.ipynb`
-and `background/background.json`. The ordinary background run produces the previous
-surface-contrast Figure 11 and can overwrite `figures/plan_back_flow.png`.
-The accepted renderer writes to its own outputs/; canonical promotion is separate.
-Do not rebuild the archive merely to reproduce the accepted figure.
+Current Figure 11: `background/background.ipynb` and `background/background.json`.
+The standard run selects the deep planetary population using the current tilt
+table and renders the approved layer-mean contrast with `background/zonal_tilt.py`.
+The matched surface-contrast sensitivity is saved alongside the primary results.
+The original p=1 evidence remains reproducible with
+`figure_experiments/zonal_shear_tilt/reproduce.py`.
 
-Current tilt-method workflow (Figure 3): `tilt_method/tilt_method.ipynb`, settings in
+Current tilt-method workflow (Figure 2): `tilt_method/tilt_method.ipynb`, settings in
 `tilt_method/tilt_method.json`; outputs in `tilt_method/outputs/`. Fixed Eddy 2191,
 Day 7923, matching the original manuscript example.
 

@@ -110,9 +110,12 @@ def tables(data,settings):
             for scope,selected in [('All',qualified)]+[(n,qualified[qualified.shelf_class.eq(n)]) for n in ['On-shelf','Off-shelf']]:
                 tilt_mean,tr=census.circular_mean(selected.TiltDir)
                 pv_mean,pr=census.circular_mean(selected.PV_grad_theta)
+                relative_mean,relative_r=census.circular_mean(selected.TiltDir-selected.PV_grad_theta)
+                relative_mean=(relative_mean+180)%360-180
                 directions.append(dict(Cyc=cyc,regime=regime,population=population,scope=scope,eddy_days=len(selected),
                     eddies=selected.Eddy.nunique(),tilt_circular_mean_deg=tilt_mean,tilt_R=tr,
-                    pv_circular_mean_deg=pv_mean,pv_R=pr,median_tilt_km=selected.TiltDis.median(),
+                    pv_circular_mean_deg=pv_mean,pv_R=pr,relative_mean_deg=relative_mean,
+                    relative_R=relative_r,median_tilt_km=selected.TiltDis.median(),
                     median_pv=selected.PV_grad_mag.median(),median_angle_difference_deg=selected.dtheta_PV_grad.median(),
                     aligned_pct=100*selected.dtheta_PV_grad.le(settings['alignment_tolerance_deg']).mean(),
                     opposed_pct=100*selected.dtheta_PV_grad.ge(180-settings['alignment_tolerance_deg']).mean()))
@@ -235,6 +238,8 @@ def run(config_path=None):
         lines.append(f'- {row.Cyc} {row.population}: {row.eddy_days:,} days / {row.eddies:,} eddies; '
                      f'mean tilt bearing {row.tilt_circular_mean_deg:.1f}° '
                      f'(R={row.tilt_R:.3f}); mean PV bearing {row.pv_circular_mean_deg:.1f}°; '
+                     f'mean signed tilt relative to PV {row.relative_mean_deg:.1f}° '
+                     f'(R={row.relative_R:.3f}, positive clockwise); '
                      f'aligned within {config["alignment_tolerance_deg"]:g}°: {row.aligned_pct:.2f}%; '
                      f'opposed within {config["alignment_tolerance_deg"]:g}°: {row.opposed_pct:.2f}%.')
     lines+=['','Depth selection audit (counts overlap in eddies across groups):','']

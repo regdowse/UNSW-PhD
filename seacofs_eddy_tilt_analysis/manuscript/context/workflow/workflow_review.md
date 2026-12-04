@@ -44,22 +44,30 @@ releases. This is now executed/validated in scratch (job `9916340`,
 reproduce p=1, then compare p=0.5 using unchanged definitions and resampling.
 The checked central patterns persist, with AE/CE medians now 19.32/15.86 km
 and only small composite changes (maximum mean-component change 0.059 km).
-This supports refreshing numerical statements/figures while retaining the checked
-interpretation; it is not manuscript implementation or acceptance of new wording.
-The independent Delta illustration still uses p=1; coordinate its source/settings,
-equation and caption update before regeneration. Preserve accepted figure styles
-and overrides. Canonical figures, topic outputs and both text repositories remain
-unchanged. Surface-contrast background sensitivity remains to be checked during
-refresh. Detailed evidence/limits are in the experiment/evaluation records.
+This supported proceeding with the numerical and figure refresh while retaining
+the checked interpretation. The full run below supersedes the p=1 analysis
+outputs. Manuscript wording and asset updates remain for user review.
 
 ## Retained Delta illustration (2026-12-04)
 
 Delta illustration decision (2026-12-04): after six alternative previews, Reg
 retained Eddy 2191 / Day 7923. Its analysis PNG/report/tables and notebook are now
 refreshed with p=0.5, preserving the original layout; fit/extent round to 3.4/13.5 km.
-The original p=1 products are archived. Paper text/asset update remains user-managed;
-other manuscript topics have not yet been regenerated. Evidence and unselected
-candidates are in the experiment register/resources.
+The original p=1 products are archived. Paper text/asset update remains user-managed.
+Evidence and unselected candidates are in the experiment register/resources.
+
+## Full p=0.5 analysis refresh (2026-12-04)
+
+The standard topic workflows now produce all approved analysis figures directly.
+Figure 11 retains the deep planetary selection, 5 km direction criterion,
+layer-mean shear, signed zonal component, 0.02 m/s bins and whole-eddy bootstrap.
+The matched surface-minus-lower-layer sensitivity is generated alongside it.
+Figure 13 combines the existing actual-depth structure panels on absolute and
+surface-radius-normalised axes. The regenerated dominance report includes signed
+circular means relative to each day's local reference and resultant lengths.
+Existing population criteria, coordinate conventions and cache calculations
+carry forward. The p=0.5 products were executed and validated in job `9917612`.
+See the [experiment register](experiments.md#full-p05-manuscript-analysis-refresh-2026-12-04).
 
 ## Current handoff and Figure 11 decision (2026-12-01)
 

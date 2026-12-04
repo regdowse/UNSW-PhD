@@ -1,4 +1,4 @@
-"""Figures 13–16 and concise manuscript handoff; fixed fitted depths, no legacy imports."""
+"""Figures 13–15 and concise manuscript handoff; fixed fitted depths, no legacy imports."""
 from __future__ import annotations
 
 import argparse
@@ -22,6 +22,7 @@ import census
 import control_tools as ct
 import shape_tools as st
 import alignment_tools as at
+import structure_plot
 
 KEYS=['Eddy','Day']
 
@@ -112,13 +113,14 @@ def run(config_path=None):
     with plt.rc_context(matplotlib.rcParamsDefault):
         raw,structure_bins=ct.selected_depth_figure(matched,selected,bins=bins['quantile_bins'],
                                                    min_eddies=bins['min_eddies_per_bin'])
-        if plot['figure13_expand_to_iqr']:
-            # The original first-panel set_ylim froze the shared upper limit.
-            upper=structure_bins[['median','q75']].max().max()
-            if np.isfinite(upper):
-                for ax in raw.axes:ax.set_ylim(0,max(ax.get_ylim()[1],upper*1.05))
         normalised,structure_norm_bins=ct.selected_depth_figure(matched_norm,selected,bins=bins['quantile_bins'],
             min_eddies=bins['min_eddies_per_bin'],outcome='tilt_over_surface_Rc')
+        plt.close(raw)
+        plt.close(normalised)
+        structure_settings=json.loads((ROOT/'figure_experiments/structure_twin_axes/settings.json').read_text())
+        structure_settings.update(plot.get('structure_twin_axes', {}))
+        structure=structure_plot.plot_structure(structure_bins,structure_norm_bins,
+                                               c['structure_depths_m'],structure_settings)
         fig,axs=plt.subplots(2,3,figsize=plot['figure16_size_inches'],layout='constrained')
         env_bins=[]
         for row,(table,outcome,limits) in enumerate([(environment,'TiltDis',plot['figure16_raw_ylim']),
@@ -130,7 +132,7 @@ def run(config_path=None):
         for ax,label in zip(axs.flat,['a)','b)','c)','d)','e)','f)']):
             ax.text(-.1,1.09,label,transform=ax.transAxes,ha='left',va='top',fontsize=11,fontweight='bold')
         ellipse=at.plot_direction(alignment,plot['ellipse_orientation'])
-    figures=dict(eddy_tilt_control=raw,eddy_tilt_control_Rc=normalised,ellipse_tilt2=ellipse,env_tilt_control=fig)
+    figures=dict(eddy_tilt_control_twin_axes=structure,ellipse_tilt2=ellipse,env_tilt_control=fig)
     out=Path(c['output_dir']);out.mkdir(parents=True,exist_ok=True)
     figure_dir=Path(c['figure_dir']);figure_dir.mkdir(parents=True,exist_ok=True)
     for name,figure in figures.items():
@@ -155,15 +157,15 @@ def run(config_path=None):
     tables['sample_counts']=pd.DataFrame(population)
     for name,table in tables.items():table.to_csv(out/(name+'.csv'),index=False)
     lines=['# Controls results','',
-        'Figures 13/14: fixed actual fitted depths '+', '.join(f'{z:.8f}' for z in c['structure_depths_m'])+
+        'Figure 13: fixed actual fitted depths '+', '.join(f'{z:.8f}' for z in c['structure_depths_m'])+
         ' m. The same eddy-days pass both property screens at all three depths. No depth ranking '
         'or interpolation. |Omega| is the fitted angular rotation parameter (s⁻¹), not speed or '
         'relative vorticity. Normalisation uses each day’s surface Rc before summary.','',
-        'Figures 13/14/16 show eddy-day medians and IQR, with shared quantile bins across polarities; '
+        'Figures 13 and 15 show eddy-day medians and IQR, with shared quantile bins across polarities; '
         f'bins require {bins["min_eddies_per_bin"]} distinct eddies. IQR is spread, not uncertainty.','',
-        'Figure 13 keeps the original shared-axis styling; its upper limit expands to '
-        'include every displayed IQR band (approved correction to inherited clipping).','',
-        'Figure 15: actual ellipse depths '+', '.join(f'{z:.8f}' for z in c['ellipse_depths_m'])+
+        'Figure 13 plots the raw medians and IQR on the left scale and the radius-normalised '
+        'medians as dash-dot curves on the right scale.','',
+        'Figure 14: actual ellipse depths '+', '.join(f'{z:.8f}' for z in c['ellipse_depths_m'])+
         ' m, without interpolation. Depth curves use identical eddy-days after per-depth directional '
         f'QC: tilt ≥{a["min_tilt_km"]:g} km and {a["min_axis_ratio"]:g}≤AR≤{a["max_axis_ratio"]:g}. '
         f'Each sample/class requires ≥{a["min_days_per_eddy"]} days per eddy and ≥{a["min_eddies"]} eddies '
@@ -176,14 +178,14 @@ def run(config_path=None):
         'The three panels overlay AE/CE: surface-angle probability, surface-axis-ratio '
         'alignment, and matched-depth alignment. Panel a shows curves without shading; '
         'b/c retain confidence bands/bars without markers and start at zero.','',
-        'Figure 16 displays latitude in positive degrees south, decreasing towards the right; '
+        'Figure 15 displays latitude in positive degrees south, decreasing towards the right; '
         'displayed latitude-fit slopes use this coordinate. Numerical bin/fit tables retain '
         'the original signed degrees north. It uses current source latitude and fresh '
         'surface-fit PV, without dominance '
         'or water-depth selection. Fits and R² describe displayed binned medians, not adjusted '
         'individual-day regressions or causal effects. Beta is df/dy, not beta/h; PV uses log10 '
         'of magnitude in m⁻² s⁻¹. '
-        f'Figure 16 display limits: raw {plot["figure16_raw_ylim"]} km (approved upper limit 50 km '
+        f'Figure 15 display limits: raw {plot["figure16_raw_ylim"]} km (approved upper limit 50 km '
         f'to avoid clipping IQR); normalised {plot["figure16_normalised_ylim"]}.','', 'Sample counts:','']
     for row in tables['sample_counts'].itertuples():
         lines.append(f'- {row.analysis}, {row.Cyc}: {row.eddy_days:,} days / {row.eddies:,} eddies.')
@@ -203,8 +205,8 @@ def run(config_path=None):
     (out/'report.md').write_text('\n'.join(lines)+'\n')
     try:revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=path.parent,text=True).strip()
     except (OSError,subprocess.CalledProcessError):revision=None
-    files=[__file__,ct.__file__,st.__file__,at.__file__,pv.__file__,pv.kernels.__file__,pv.pv_plots.__file__,census.__file__]
-    manifest=dict(config=c,config_file=pv.identity(path),pv_config=pv.identity(c['pv_config']),
+    files=[__file__,ct.__file__,st.__file__,at.__file__,structure_plot.__file__,pv.__file__,pv.kernels.__file__,pv.pv_plots.__file__,census.__file__]
+    manifest=dict(config=c,structure_plot_settings=structure_settings,config_file=pv.identity(path),pv_config=pv.identity(c['pv_config']),
         census_config=pv.identity(c['census_config']),tilt=pv.identity(cc['inputs']['tilt']),
         pv_product_manifest=json.loads((Path(pvc['product_dir'])/'manifest.json').read_text()),
         code=[pv.identity(f) for f in files],git_revision=revision,python=sys.version,

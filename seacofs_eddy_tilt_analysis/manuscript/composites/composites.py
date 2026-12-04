@@ -1,4 +1,4 @@
-"""Figure 17: actual constituent centres in each day's environmental-PV frame."""
+"""Figure 16: actual constituent centres in each day's environmental-PV frame."""
 from __future__ import annotations
 import argparse
 import json
@@ -119,7 +119,7 @@ def run(config_path=None):
     exclusions.to_csv(out/'exclusions.csv',index=False)
     cap=c['max_profile_depth_m'];threshold=dc['water_depth_threshold_m']
     lines=['# PV-relative centreline composites','',
-        'Figure 17: original six-panel layout and AE-red/CE-blue curves. Columns are deep '
+        'Figure 16: original six-panel layout and AE-red/CE-blue curves. Columns are deep '
         f'planetary (h≥{threshold:g} m), magnitude-defined mixed (all depths), and shallow '
         f'topographic (h≤{threshold:g} m). Dominance uses unsmoothed component magnitudes '
         f'with factor {dc["dominance_factor"]:g}; excluded other-depth dominated days are not mixed. '

@@ -274,7 +274,35 @@ checked; notebook executed with myenv310 without errors. Only this topic/figure
 and its configuration differ from the original product archive; paper asset
 SHA remains unchanged. User caption/asset update pending: 3.6→3.4 km tilt and
 14.5→13.5 km projected extent. Evidence: `retained_example_refresh.json` in the
-candidate run and the fresh topic manifest. Broader refresh/text edits remain pending.
+candidate run and the fresh topic manifest. The broader analysis refresh followed below.
+
+## Full p=0.5 manuscript analysis refresh (2026-12-04)
+
+**Question and scope:** Reg requested refreshed manuscript analysis, tests and
+figures using the completed active dataset. Retain Eddy 2191 / Day 7923 for
+Figure 2 and the approved plotting styles. Main and supplementary text and their
+figure assets are user-managed.
+
+**Implemented, executed and validated:** all seven topic notebooks, reports and
+tables were regenerated on Katana (job `9917612`, exit 0). Figure 11 now comes
+from the standard background runner and Figure 13 from the standard controls
+runner. The accepted whole-eddy bootstrap for Figure 11 uses 5,000 draws per
+supported bin. The layer and surface contrasts use the same 6,321 eddy-days
+(AE 4,449 from 509 eddies, CE 1,872 from 400 eddies). The sensitivity stays in
+the background report and tables. The dominance report now includes signed
+circular means (clockwise positive from the local reference) and resultant
+lengths for the manuscript population. Existing PV, model-grid and background
+sampling products were reused with their input/cache validation.
+
+**Evidence:** scratch `eddy_tilt_manuscript/refresh_runs/2026-12-04_165336_p05/`
+contains the staged configuration and execution, test, validation and installation
+records. All 53 manuscript tests and three Figure 11 checks pass. Twelve
+numerical tables match the independent p=0.5 comparison. AE/CE median distance
+is 19.32/15.86 km, with 97,211 directional eddy-days. All 16 referenced PNGs were
+verified, including five byte-identical to the p=1 archive (Figures 1/3/7–9).
+All 214 archived files still match their checksums. The install manifest and
+`figures/manuscript_figures_p05_2026-12-04.zip` identify the delivered figures.
+The paper `84d27ee` and supplement `af285e3` remain the discussion baselines.
 
 ## Rose scaling and 2×2 layout trials (2026-12-01)
 

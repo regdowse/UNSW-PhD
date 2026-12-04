@@ -18,10 +18,17 @@ the current text references are the local `main` checkouts listed in resources.
 
 ## Current state and next steps
 
-- Current discussion (2026-12-04): Reg requested committing/pushing pending project
-  updates, then a manuscript-analysis/test refresh using the existing unsuffixed
-  p=0.5 dataset paths. Original products are now archived/verified (214 files) at
+- Manuscript analysis refresh (2026-12-04): executed and validated with the active
+  p=0.5 dataset at the existing unsuffixed path. All seven notebooks and topic
+  reports are current. The 16 main-paper PNGs are in `figures/` and packaged in
+  `figures/manuscript_figures_p05_2026-12-04.zip`. Figures 1/3/7–9 match the p=1
+  versions byte-for-byte. Twelve numerical tables match the independent impact
+  review. The 214 original products are archived and checksum-verified at
   `eddy_tilt_manuscript/archives/p1_dataset-v1.0.0_2026-12-04/` in scratch.
+  See [resources](resources.md#analysis-and-writing-evidence) for run evidence and
+  the [revision checklist](revision/checklist.md#delta-p05-numerical-refresh-2026-12-04)
+  for the main-paper and supplement discussion.
+- Delta illustration selection (2026-12-04):
   The independent Delta illustration/configuration defaults to p=0.5, with explicit
   p=1 support and numerical regressions; all 53 manuscript tests pass. Reg reviewed
   new candidates and chose to retain Eddy 2191 / Day 7923.
@@ -32,19 +39,17 @@ the current text references are the local `main` checkouts listed in resources.
   evidence. The retained example is now regenerated with p=0.5: fitted tilt
   3.353447 km, projected extent 13.460419 km. Canonical PNG, topic report/tables and
   notebook inline outputs are refreshed and match saved tilt; original style retained.
-  The paper checkout/asset remains unchanged. Broader refresh remains pending;
-  reuse unchanged PV/background products and retain accepted styles/overrides.
-  Paper/supplement text remains user-managed;
-  no text-repository editing exception was requested in this discussion.
-- Figures 2–17 have independent manuscript workflows. Figure 11 now has an accepted
-  experimental override: layer-mean zonal contrast, combined map, signed zonal tilt
-  relationship. See the [Figure 11 record](workflow/experiments.md#zonal-shear-and-shared-eastward-tilt-figure-11).
-  **The original background workflow still produces the previous surface-contrast
-  figure.** Use the documented override; a normal background run can overwrite it.
-- Approved figure refresh executed and validated 2026-12-01: current-paper
+  The paper and supplement checkouts remain read-only references; asset and
+  wording updates are user-managed.
+- Current paper Figures 2–16 have independent manuscript workflows. The standard
+  background run now generates the approved layer-mean and signed-zonal-tilt
+  Figure 11 and calculates the matched surface-contrast sensitivity. The standard
+  controls run generates the approved combined Figure 13. The p=1 evidence and
+  the historical output archive remain available.
+- Historical styling refresh executed and validated 2026-12-01: current-paper
   Figures 3/8/9/16 have consistent PV/log notation; Figure 11b now uses
-  purple–white–teal with white at zero. PNGs are in `figures/`; text repositories
-  remain untouched, so user upload is pending. Figure 3 uses “Inner-core mean”
+  purple–white–teal with white at zero. Those styles carry into the current
+  analysis PNGs. Figure 3 uses “Inner-core mean”
   without a colon; Figure 9 has only the mathematical x-label and its Topographic
   heading moved left. Targeted renderer and checks: [analysis usage](workflow/README.md).
 - Both text repositories pulled on user request 2026-12-04: main paper
@@ -59,9 +64,9 @@ the current text references are the local `main` checkouts listed in resources.
   [revision checklist](revision/checklist.md). Overleaf pull is pending.
 - Controls figure selection (2026-12-01): combined
   `figures/eddy_tilt_control_twin_axes.png` replaces both separate structure PNGs.
-  Latest 16-image ZIP: `figures/manuscript_figures_2026-12-01_updated_v3.zip`.
-  Old separate PNGs are preserved outside `figures/`. This is an accepted override;
-  ordinary `controls.py` still emits the old pair. See the experiment register.
+  Historical 16-image ZIP: `figures/manuscript_figures_2026-12-01_updated_v3.zip`.
+  Old separate PNGs are preserved outside `figures/`. The combined layout is now
+  the standard controls output. See the experiment register.
 - Latest stored supervisor export: main paper, 2026-11-30T02-03-00Z, 22 open
   threads/3 tracked changes. Stored review state is historical, not live Overleaf
   state. Reg C016 has now received analysis; other proposals need case-by-case review.
@@ -124,8 +129,7 @@ the current text references are the local `main` checkouts listed in resources.
   input copies and the grid; the final p=0.5 tilt/analysis outputs are now complete. Active comparison
   tools pin p=1 to the archive using `settings/dataset_paths.json` in scratch.
   Frozen run metadata/configs and saved plots remain unchanged. Current manuscript
-  configs keep the active unsuffixed path and will now read p=0.5 on fresh loads.
-  Existing manuscript reports/figures have not been refreshed.
+  configs use the active unsuffixed path; the full analysis refresh used p=0.5.
 - Final dataset stages executed and validated 2026-12-04: job `9916233` exited 0.
   Active `compute_tilt` output exactly matches all 120,348 evaluation rows
   (106,865 finite/13,483 missing). Both summaries are complete; raw-profile summary
@@ -143,14 +147,14 @@ the current text references are the local `main` checkouts listed in resources.
   using the same definitions and bootstrap settings. AE/CE median tilts change
   18.62/15.48 to 19.32/15.86 km; directional days 97,012 to 97,211. Checked central
   PV, structure, geographic and background-flow patterns persist; composite mean
-  component changes are at most 0.059 km. Numerical/figure refresh is pending;
-  this comparison is not a verified manuscript implementation. Report, CSVs and
+  component changes are at most 0.059 km. This review preceded the full
+  analysis refresh. Report, CSVs and
   three comparison plots stay in scratch; all 114 protected text/assets, figures
   and topic outputs remain byte-identical. Current paper numbering differs from
   old topic labels: Delta schematic is Figure 2, composites Figure 16. The
   independent manuscript Delta kernel used p=1 at that review; its p=0.5 update
-  and new candidate review are recorded above. Surface-contrast background
-  sensitivity was not rerun.
+  and new candidate review are recorded above. The subsequent full refresh also
+  reran the matched surface-contrast background sensitivity.
 - Release focus accepted by Reg after the impact review: happy with code and
   dataset; next work is preparing/publishing new versions, with README/citation/
   release-metadata updates. Discussed targets are software v0.2.0 and dataset

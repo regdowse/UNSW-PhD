@@ -228,7 +228,7 @@ def run(config_path=None, build=False, rebuild=False):
         lines.append(f'- {row.Cyc}, Eddy {row.Eddy}, Day {row.Day}: gradient {row.PV_grad_mag:.6e} '
                      f'm⁻² s⁻¹, bearing {row.PV_grad_theta:.2f}°, coherence {row.PV_grad_coherence:.3f}; '
                      f'{row.PV_footprint_n:g} contributing cells.')
-    lines += ['', 'Figure 2 preserves the tagged original plotting style and fixed examples. Local '
+    lines += ['', 'Figure 3 preserves the tagged original plotting style and fixed examples. Local '
               'magenta arrows have panel-specific scales; the green mean arrow has a fixed display '
               'length and does not encode magnitude. Both arrow types are rotated from geographic '
               'east/north into model-grid x/y using the grid angle (radians), correcting the original '

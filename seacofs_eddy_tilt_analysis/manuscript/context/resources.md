@@ -22,7 +22,7 @@ are in scratch `reference/release_metadata_2026-12-04/` and
 | Main paper | [Tilting-of-Mesoscale-Ocean-Eddies-in-The-Tasman-Sea](https://github.com/regdowse/Tilting-of-Mesoscale-Ocean-Eddies-in-The-Tasman-Sea), `agujournaltemplate.tex` | `84d27eef4987ac9531cd855f04ae56b6cea281f5` (pulled 2026-12-04) |
 | Supplementary manuscript | [seacofs_eddy_dataset_modular](https://github.com/regdowse/seacofs_eddy_dataset_modular), `main.tex`, `references.bib`, `Figures/` | `af285e3c1f492208a3848e951891ca37a44b88f4` (pulled 2026-12-04) |
 | Dataset pipeline | [ocean-eddy-pipeline](https://github.com/regdowse/ocean-eddy-pipeline), `README.md`, `config/local.yaml`, `src/seacofs_eddy_dataset/` | `95f0cc39ab886f6a27e2621b4686b5b4af1fb459`, annotated tag `v0.2.0`, both pushed/verified 2026-12-04; clean main; Zenodo unpublished |
-| Local analysis/workspace | [UNSW-PhD](https://github.com/regdowse/UNSW-PhD), `seacofs_eddy_tilt_analysis/manuscript/` | `fc92b55` with subsequent uncommitted context updates |
+| Local analysis/workspace | [UNSW-PhD](https://github.com/regdowse/UNSW-PhD), `seacofs_eddy_tilt_analysis/manuscript/` | Base `207b0c5` for the p=0.5 refresh; staged source hashes are saved with the Katana run |
 
 Local workspace: `/home/z5297792/UNSW-PhD`.
 
@@ -104,6 +104,16 @@ operations, while any final provenance statement should retain the qualification
 
 ## Analysis and writing evidence
 
+Full p=0.5 analysis refresh (executed/validated 2026-12-04, Katana job `9917612`):
+`/srv/scratch/z5297792/eddy_tilt_manuscript/refresh_runs/2026-12-04_165336_p05/`.
+`submission.json`, `build.pbs`, `run.log` and `tests.log` identify the staged
+source, environment and execution. `validation.json` records direct comparisons
+of 12 numerical tables, archive verification and figure checks. `installation.json`
+records the installed copies and checksums. The current user bundle is
+`figures/manuscript_figures_p05_2026-12-04.zip` with exactly the 16 referenced PNGs;
+`figures/refresh_manifest.json` is its local provenance record. The notebooks and
+the reports in the table below provide the evidence for the text review.
+
 Pre-refresh p=1 manuscript product archive (executed/verified 2026-12-04):
 `/srv/scratch/z5297792/eddy_tilt_manuscript/archives/p1_dataset-v1.0.0_2026-12-04/`.
 214 files / 287,921,194 bytes copied independently and SHA-256 checked: all
@@ -122,8 +132,8 @@ identify the calculation. All 240 screened fits match saved p=0.5 distance/beari
 Reg retained original Eddy 2191 / Day 7923; alternative D/F and others remain
 unselected evidence. The retained case canonical PNG, report/tables and notebook
 are now refreshed with p=0.5 (3.353447 km fit, 13.460419 km extent). Real-data
-checks match saved tilt; only this topic/figure has been regenerated. Paper checkout
-asset remains p=1, awaiting user update. Evidence: run-level
+checks match saved tilt; the full refresh above reran the selected example. Paper
+checkout asset remains p=1, awaiting user update. Evidence: run-level
 `retained_example_refresh.json`. New local helper:
 `tilt_method/review_candidates.py`; defaults/tests now use p=0.5 with explicit p=1.
 

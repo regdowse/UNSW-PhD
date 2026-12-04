@@ -17,7 +17,7 @@
   "plot": {
     "style": "seaborn-v0_8-whitegrid",
     "summary_y_margin": 0.1,
-    "size_inches": [10, 4],
+    "size_inches": [12.5, 4.2],
     "colour_percentile": 98.0,
     "dpi": 600
   }

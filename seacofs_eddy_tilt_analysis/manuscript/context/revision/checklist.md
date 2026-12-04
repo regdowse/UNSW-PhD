@@ -20,11 +20,11 @@ apply only to their dated revisions.
 
 ## Delta p=0.5 numerical refresh (2026-12-04)
 
-**Impact review executed/validated; manuscript implementation pending.** Against
-paper `84d27ee` / supplement `af285e3`, scratch run
-`2026-12-04_150405_manuscript_impact` reproduces p=1 manuscript summaries and
-compares p=0.5; checked central findings persist. See
-[experiment evidence](../workflow/experiments.md#delta-weighting-baseline-verification-2026-12-04).
+**Analysis refresh executed/validated; text and asset updates pending.** Review
+against paper `84d27ee` / supplement `af285e3`. The impact check reproduced the
+p=1 summaries before comparing p=0.5. The full refresh regenerated all seven
+topic reports and notebooks. See
+[experiment evidence](../workflow/experiments.md#full-p05-manuscript-analysis-refresh-2026-12-04).
 
 - Implemented/executed/validated: Delta schematic source/config/tests and canonical
   PNG/report/notebook use p=0.5; user retained Eddy 2191 / Day 7923.
@@ -34,13 +34,12 @@ compares p=0.5; checked central findings persist. See
   CE 15.9 km), normalised medians, tail fractions, directional sample counts,
   regional bearings/percentages, PV-direction samples and fractions, alignment
   scores, environmental R² and composite values/intervals.
-- Pending: refresh current Figures 4–6/10–16, preserving accepted plotting styles
-  and overrides. Figures 1/3/7–9 are unaffected by the weighting change.
-- Pending: recheck surface-contrast background sensitivity during the refresh;
-  the accepted layer-contrast Figure 11 comparison has been recalculated.
-- Both text checkouts/assets remain unchanged. Canonical Delta illustration outputs
-  are refreshed; other analysis outputs remain unchanged. Release preparation was
-  authorised separately below.
+- Validated: refreshed current Figures 2/4–6/10–16 and packaged the 16 referenced
+  PNGs. Figures 1/3/7–9 are byte-identical to the archived p=1 versions.
+- Validated: the Figure 11 layer- and surface-contrast results use the same 6,321
+  days. The background report gives the matched sensitivity and intervals.
+- Pending user review: main-paper numeric statements and figure replacements,
+  supplementary method cross-references and code/data references after publication.
 
 Subsequent user-authorised release preparation is complete: source `95f0cc3`,
 tag `v0.2.0` pushed, reserved software DOI `10.5281/zenodo.24812116` and data
