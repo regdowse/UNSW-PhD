@@ -1,6 +1,15 @@
 Figure source map. Inline paths below are relative to `manuscript/`.
 See [resources.md](../resources.md) for repository and current-output locations.
 
+Numbering check against current paper `84d27ee` (2026-12-04): **Figure 2 is the
+Delta schematic, Figure 3 the PV demonstration, Figure 13 combined structural
+controls, Figure 14 ellipse alignment, Figure 15 environment and Figure 16
+composites.** The topic labels below retain older numbering. Generators/filenames
+identify the workflow; use the current paper order for edits and captions.
+The p=0.5 impact comparison lives in scratch, not in canonical outputs; see the
+Delta experiment record. `tilt_method/tilt_kernels.py` still implements p=1 and
+must be updated explicitly before regenerating the new-method schematic.
+
 2026-12-01 approved label/palette refresh: current paper Figures 3, 8, 9, 11,
 16 are reproduced together by `figure_experiments/notation_refresh/reproduce.py`;
 see [analysis usage](README.md) for command, preservation checks and output manifest.

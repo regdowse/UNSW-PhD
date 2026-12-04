@@ -18,6 +18,14 @@ the current text references are the local `main` checkouts listed in resources.
 
 ## Current state and next steps
 
+- Current discussion (2026-12-04): Reg requested committing/pushing pending project
+  updates, then a manuscript-analysis/test refresh using the existing unsuffixed
+  p=0.5 dataset paths. Refresh implementation is proposed, not executed. Update the
+  independent Delta illustration/configuration and meaningful method regressions;
+  preserve p=1 as an explicit reference. Retain existing figure styles/accepted
+  overrides, snapshot old outputs, reuse unchanged PV/background products and
+  regenerate affected figures/reports. Paper/supplement text remains user-managed;
+  no text-repository editing exception was requested in this discussion.
 - Figures 2–17 have independent manuscript workflows. Figure 11 now has an accepted
   experimental override: layer-mean zonal contrast, combined map, signed zonal tilt
   relationship. See the [Figure 11 record](workflow/experiments.md#zonal-shear-and-shared-eastward-tilt-figure-11).
@@ -79,12 +87,96 @@ the current text references are the local `main` checkouts listed in resources.
   dataset download or full p=1 rerun is needed. Full p=1/2 job `9915532` completed
   and initial paired tables/checks are validated: 120,348 rows with identical
   missingness, median absolute distance change 0.724 km; 1,234 upward/1,035 downward
-  5 km crossings. Inspect profile/weight changes and manuscript-facing consequences
-  next; no method change has been accepted for manuscript.
+  5 km crossings. Profile inspection is now executed/validated for 14 deterministic
+  cases: identical reconstructions/support; reweighting can increase/decrease
+  distance and reverse bearing even above 5 km. Latest user scope is simple visual
+  review: x/depth and y/depth centreline panels with both fitted lines overlaid.
+  Six-case comparison rendered in scratch (`2026-12-04_134441_xy_fit_plots`);
+  3-D presentation was rejected. Broader population/uncertainty studies remain
+  deferred; Reg subsequently requested the quick manuscript-impact review below.
+  Reg indicated satisfaction with
+  p=0.5 after visual review and authorised the maintained code/configuration
+  update. Implemented locally in `ocean-eddy-pipeline`: `tilt.weight_power` and
+  kernel `weight_power` default to 0.5; explicit 1.0 retains the released method.
+  All 12 tests pass; code validation matches all 658 rows from 14 complete tracks
+  exactly (607 finite/51 missing), job `9916168`. Pipeline changes are now committed
+  and pushed as `95f0cc3`, annotated tag `v0.2.0`; Zenodo publication and manuscript
+  implementation remain pending;
+  acceptance does not establish unchanged manuscript results.
   Exploratory code and products stay in scratch until later promotion is agreed.
   See [evaluation plan](workflow/delta_weighting_evaluation.md) and the
   [experiment record](workflow/experiments.md#delta-weighting-baseline-verification-2026-12-04).
   Do not automatically compile manuscripts, rebuild other caches or resolve threads.
+- Dataset archive/preparation completed on request 2026-12-04: the full original
+  p=1 tree is now `SEACOFS_26yr_eddy_dataset_modular_v1.0.0` in the same scratch
+  parent. Dataset version is 1.0.0; producing pipeline version is 0.1.1.
+  The unsuffixed active tree contains 925 independent, checksum-verified upstream
+  input copies and the grid; the final p=0.5 tilt/analysis outputs are now complete. Active comparison
+  tools pin p=1 to the archive using `settings/dataset_paths.json` in scratch.
+  Frozen run metadata/configs and saved plots remain unchanged. Current manuscript
+  configs keep the active unsuffixed path and will now read p=0.5 on fresh loads.
+  Existing manuscript reports/figures have not been refreshed.
+- Final dataset stages executed and validated 2026-12-04: job `9916233` exited 0.
+  Active `compute_tilt` output exactly matches all 120,348 evaluation rows
+  (106,865 finite/13,483 missing). Both summaries are complete; raw-profile summary
+  has 126,681 rows and agrees with the archive. All 925 upstream inputs and the
+  archived p=1 tilt hash are unchanged; 932 active checksum entries independently
+  checked. Status: `complete_validated_unreleased`. Actual config/source/input/
+  output provenance and checksums are in the active root; run/source/log evidence:
+  `2026-12-04_142243_final_tilt_dataset`. No new release/version or manuscript edit.
+  Release-readiness review: computational work is complete; software version/citation
+  updates, commit/tag and public dataset packaging/metadata remain. Final packages
+  need verification before publication; no additional scientific rerun is indicated.
+- Quick manuscript-impact review requested before release: executed/validated
+  job `9916340`, scratch `runs/2026-12-04_150405_manuscript_impact/`. Existing
+  manuscript functions reproduce saved p=1 summaries/intervals, then compare p=0.5
+  using the same definitions and bootstrap settings. AE/CE median tilts change
+  18.62/15.48 to 19.32/15.86 km; directional days 97,012 to 97,211. Checked central
+  PV, structure, geographic and background-flow patterns persist; composite mean
+  component changes are at most 0.059 km. Numerical/figure refresh is pending;
+  this comparison is not a verified manuscript implementation. Report, CSVs and
+  three comparison plots stay in scratch; all 114 protected text/assets, figures
+  and topic outputs remain byte-identical. Current paper numbering differs from
+  old topic labels: Delta schematic is Figure 2, composites Figure 16. The
+  independent manuscript Delta kernel still uses p=1 and needs an explicit update
+  before regeneration. Surface-contrast background sensitivity was not rerun.
+- Release focus accepted by Reg after the impact review: happy with code and
+  dataset; next work is preparing/publishing new versions, with README/citation/
+  release-metadata updates. Discussed targets are software v0.2.0 and dataset
+  v1.1.0. Reg chose to reserve both DOIs/save drafts, send DOIs/draft links here,
+  have Katana finalise documentation/packages, then use a watched Mac Codex
+  browser upload. This Katana session has no
+  browser-control tool. Reserved DOIs supplied by Reg: software
+  **`10.5281/zenodo.24812116`**, SEACOFS **`10.5281/zenodo.24812121`**. Reg has
+  supplied both private draft edit links; they are recorded in the Mac handoff
+  and target JSON. Draft contents/save state require authenticated browser
+  verification. Remove screenshots/imported old files before publishing. Check
+  GitHub–Zenodo automatic archiving before creating a GitHub Release for this manual code
+  upload: built-in integration cannot pre-reserve a release DOI. Manuscript
+  implementation remains separate.
+  Release documentation must link software to both SEACOFS and AVISO datasets,
+  and each dataset to its actual generating source; audit Nencioli et al. (2010),
+  ESP and source-data references throughout. Both published datasets already have
+  Nencioli related-work DOI entries; the software record/README/CITATION need
+  completing. AVISO v1.0.0 DOI `10.5281/zenodo.24575702` bundles producing commit
+  `32e7694`; its publication tag is `aviso-dataset-v1.0.0`. Preserve that provenance
+  when linking it from new software. Scratch `settings/release_metadata_plan.json`
+  records the DOIs and audit; no remote Zenodo metadata edits performed.
+- Release preparation complete/validated (2026-12-04): job `9916883`, exit 0,
+  1:51 wall time. Source `95f0cc39ab886f6a27e2621b4686b5b4af1fb459` and tag
+  `v0.2.0` are pushed/verified; no GitHub Release was created. Software ZIP 59,414
+  bytes; dataset v1.1.0 ZIP 672,594,274 bytes, all 941 members SHA/CRC checked.
+  All 925 upstream files and 932 active checksum entries checked; 21 runtime
+  source files map to the actual generation snapshot (only package-version metadata
+  differs), configuration identical. Twelve tests pass and both CFF files validate.
+  Source/data READMEs and citations include both dataset pointers, exact staged
+  provenance, ESP and Nencioli references. The self-contained watched-upload
+  handoff is `runs/2026-12-04_153950_release_preparation/handoff_bundle/` in the
+  Delta scratch workspace: `MAC_HANDOFF.md`, four uploads per release, exact
+  Zenodo metadata and AVISO description-only update. Twenty handoff file hashes
+  checked; all 114 protected manuscript/assets/topic outputs unchanged. Status
+  `handoff_verified_unpublished`. Await watched Mac upload/publication and public
+  download verification; no new Zenodo upload/publication from Katana.
 
 - [Resources](resources.md): text/code repositories, revision snapshots and analysis outputs.
 - [Revision checklist](revision/checklist.md): one checklist for both manuscripts and supervisor feedback.

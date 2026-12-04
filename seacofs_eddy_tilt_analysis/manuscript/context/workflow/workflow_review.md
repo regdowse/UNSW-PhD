@@ -10,6 +10,48 @@ This document records the investigation and decisions. Historical planning-only
 statements below are superseded by the current implementation status here.
 
 
+## Delta weighting decision (2026-12-04)
+
+After the full p=0.5 recalculation and x/depth/y/depth visual comparison, Reg
+indicated satisfaction with the update: p=0.5 is accepted in principle for
+implementation. Preserve epsilon inside the power and all released smoothing,
+depth support, mixed numerical PCA scaling and SEACOFS bearing conventions.
+Published p=1 code/results remain immutable references; further full p=1
+reproduction is unnecessary. Broader population/uncertainty studies were deferred
+by the user. Reg subsequently authorised the maintained code/config update:
+`weight_power` / `tilt.weight_power` default to 0.5 locally, with explicit 1.0
+available. All other settings and the PCA weighting convention are retained.
+Twelve repository tests pass; all 658 rows from 14 complete tracks match the
+saved p=0.5 evaluation exactly, including missingness. Source changes are now
+committed/pushed as `95f0cc3`, tag `v0.2.0`. Active p=0.5 tilt/summary products are regenerated and
+validated (job `9916233`, all 120,348 tilt rows exactly match the evaluation).
+The working computational dataset is complete; software v0.2.0 and dataset v1.1.0
+upload packages are verified with reserved DOIs, awaiting watched Mac publication.
+Manuscript changes remain pending. Source implementation/execution
+are separate from manuscript verification and release. Evidence is in the
+[evaluation record](delta_weighting_evaluation.md).
+
+Storage decision implemented on request: archive the p=1 dataset at
+`/srv/scratch/z5297792/SEACOFS_26yr_eddy_dataset_modular_v1.0.0/`. The suffix follows
+the dataset version, not its producing pipeline v0.1.1. The unsuffixed root is
+prepared for p=0.5 using independent, verified upstream-input copies; final tilt/
+analysis are now complete and validated. Baseline comparison tools resolve to the archive; historical
+manifests/configs stay unchanged, with an explicit relocation map in scratch.
+
+Reg subsequently requested a quick manuscript-impact review before preparing
+releases. This is now executed/validated in scratch (job `9916340`,
+`2026-12-04_150405_manuscript_impact`): existing manuscript summaries/intervals
+reproduce p=1, then compare p=0.5 using unchanged definitions and resampling.
+The checked central patterns persist, with AE/CE medians now 19.32/15.86 km
+and only small composite changes (maximum mean-component change 0.059 km).
+This supports refreshing numerical statements/figures while retaining the checked
+interpretation; it is not manuscript implementation or acceptance of new wording.
+The independent Delta illustration still uses p=1; coordinate its source/settings,
+equation and caption update before regeneration. Preserve accepted figure styles
+and overrides. Canonical figures, topic outputs and both text repositories remain
+unchanged. Surface-contrast background sensitivity remains to be checked during
+refresh. Detailed evidence/limits are in the experiment/evaluation records.
+
 ## Current handoff and Figure 11 decision (2026-12-01)
 
 The user requested a maintained handoff focused on manuscript and its analyses,

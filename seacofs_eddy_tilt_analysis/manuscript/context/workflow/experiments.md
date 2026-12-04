@@ -19,13 +19,17 @@ assessing a weaker temporal-variance weighting, p=1/2 instead of p=1? The ideali
 eddy motivates sensitivity testing, not adoption. **Status:** published input
 identity, complete-track p=1 benchmark and full p=0.5 recomputation executed and
 saved-output checks validated. Initial paired numerical comparison is available;
-profile/weight interpretation and manuscript consequences remain pending. No
-method change accepted for manuscript or published releases.
+selected profile/weight interpretation is recorded below. Reg accepted p=0.5 in
+principle and authorised maintained implementation and final dataset execution;
+both are validated. The subsequently requested quick manuscript-impact review is
+executed/validated below. Manuscript implementation and publication remain pending;
+broader inferential studies remain deferred.
 
 **User scope:** all exploratory code, settings and outputs live in scratch at
 `/srv/scratch/z5297792/eddy_tilt_methods/delta_weighting/`. Later promotion of selected
 reproducible code into `manuscript/` is deferred to the manuscript-implementation
-stage. Production pipeline, input tables and text/assets remain unchanged. See
+stage. The maintained pipeline and active final-stage outputs are now updated as
+authorised below; upstream inputs and manuscript text/assets remain unchanged. See
 [evaluation plan](delta_weighting_evaluation.md) for the protocol and access/provenance details.
 
 **Definitions:** use full confirmed tracks and released profile QC; preserve centred
@@ -84,11 +88,144 @@ and threshold counts were independently rechecked. Evidence in the candidate run
 per-eddy, quantile/outlier tables, `figures/p1_p05_initial_diagnostics.png` and
 run-local source/licence/patch/settings. Bulk products stay in scratch.
 
-**Next:** discuss paired results, inspect representative/extreme profiles and weight
-concentration, then assess whole-eddy uncertainty and manuscript-facing consequences.
+**Selected-profile inspection — executed/validated:**
+`runs/2026-12-04_114350_profile_inspection/`, job `9915616`, exit 0 on `k157`,
+63 s PBS wall time. Fourteen deterministic cases (seven categories x AE/CE, unique
+tracks) cover extremes, crossings, typical and stable changes. All 28 traced fits
+reproduce saved distances/bearings exactly; reconstructed points, depth support
+and variance arrays are identical. Root-weight identity and independent covariance
+eigenanalysis passed; fitted endpoints are invariant to eigenvector sign. All 21
+original output hashes rechecked. Source/settings and 14-page profile/weight atlas,
+captured arrays/endpoints and explanatory tables/report remain in scratch.
+
+Largest CE increase (2452/8682): 34.64→114.65 km, with weight above 200 m changing
+66.79→49.11%, at >=500 m 0.32→7.29%. Largest AE decrease (1777/6701):
+64.25→23.20 km on a reconstruction that bends back with depth. AE 2345/8381:
+7.11→6.78 km but 178.77-degree bearing change and 13.90 km vector difference;
+both weighted x/depth and y/depth covariances change sign. A CE reversal also
+retains >96% deep weight. Quiet-layer concentration is not universally shallow,
+and mass fractions alone do not quantify PCA influence. These illustrations are
+not population estimates or independent validation of a preferred exponent.
+
+**Latest scope/presentation decision (2026-12-04):** Reg requested simple visual
+comparisons rather than further population/uncertainty analyses. Centreline plus
+both fitted lines should be shown in x/depth and y/depth panels; 3-D plots were
+rejected. Broader population, bootstrap and manuscript-impact work is deferred.
+Rendered/geometry-checked six-case figure:
+`runs/2026-12-04_134441_xy_fit_plots/figures/centreline_fits_comparison.png` (also
+PDF and individual two-panel PNGs). Uses saved arrays/endpoints, preserving both
+intercepts/support with a common translation, model-grid x/y km and depth m.
+Input hashes, identical centreline arrays and endpoint distances checked;
+combined figure visually inspected. **User decision after review:** Reg indicated
+satisfaction with p=0.5 and asked about next steps; accepted in principle for
+implementation. Proposed sequence: maintained pipeline exponent setting/checks,
+tilt/summary products from existing confirmed profiles, then affected manuscript
+figures/numbers and reproducible source promotion. Maintained source implementation
+is checked below; active dataset products and manuscript verification remain pending. This
+decision does not establish unchanged manuscript conclusions.
 Any production/release change requires later review. Reg authorised a context-only
 commit/push on 2026-12-04; evaluation code/products remain in scratch. Production
-pipeline, dataset and manuscript files remain unchanged.
+dataset and manuscript files remain unchanged.
+
+**Maintained implementation — explicitly authorised, implemented and checked:**
+local pipeline HEAD `f96940f` plus uncommitted core/stage/config/README/changelog
+and new tilt tests. `weight_power` / `tilt.weight_power` default to 0.5; explicit
+1.0 retains the released weighting. Only exponent/validation changes the kernel,
+and YAML changes only the exponent; all other scientific settings are retained.
+All 12 repository tests pass (nine new tilt/stage tests). Job `9916168` on `k180`,
+exit 0, validates exact maintained-code agreement with saved p=0.5 values on
+658 rows from 14 complete tracks (607 finite/51 missing). Source/import/settings
+identity and comparisons recorded in
+`runs/2026-12-04_135633_pipeline_validation/validation.json`, logs and source
+snapshots. No full p=1 rerun, production-data regeneration, version metadata
+change, commit, push or manuscript edit in this implementation step.
+
+**Dataset preservation/preparation — executed/verified:** Reg requested the old
+dataset be archived under its correct version suffix. The full p=1 root is now
+`/srv/scratch/z5297792/SEACOFS_26yr_eddy_dataset_modular_v1.0.0/` (dataset v1.0.0;
+producing pipeline v0.1.1). All 10,119 original file identities/sizes/mtimes are
+preserved by the rename; published input SHA-256 checks passed. The unsuffixed
+active root has 925 independent, checksum-verified upstream/grid copies; old
+tilt/analysis/overlays stay in the archive. New tilt/analysis are explicitly pending.
+Archive/clone/relocation evidence:
+`runs/2026-12-04_141206_dataset_archive/relocation_report.json` and manifests.
+Active comparison scripts/settings pin old p=1 inputs to the archive via a
+relocation helper; frozen run metadata/configs and plots retain original content
+and hashes. Four active modules import/path-resolve correctly; saved comparison
+outputs remain unchanged. Pipeline runtime config continues to target the active
+unsuffixed root; README paths updated. This preparation was followed by the final
+stages below; no release was created.
+
+**Active dataset completion — executed/validated:** job `9916233`, exit 0 on
+`k076`, PBS wall time 25:33. Maintained source/config snapshot and telemetry-only
+wrappers run `compute_tilt` then `analyse_tilt`; no earlier stages or p=1 rerun.
+Evidence: `runs/2026-12-04_142243_final_tilt_dataset/` (source/config/patch/logs,
+validation, timings and completion check). The regenerated p=0.5 table matches
+all 120,348 approved evaluation rows exactly: 106,865 finite, 13,483 missing.
+Both summary tables are complete; the 126,681 raw-profile summaries agree with
+the archive within 1e-12 absolute/relative tolerance. New tilt median/mean are
+17.4742782296/23.0850579623 km. All 925 upstream hashes and archived p=1 tilt hash
+are unchanged; 932 active checksum entries independently verified.
+
+Active dataset status: `complete_validated_unreleased`; config, actual unreleased
+source identity, input/output hashes/environment/runtime and status are retained
+in the active root's generation metadata/checksums. No new release/version is
+assigned. Existing manuscript outputs have not been refreshed, and no text/assets,
+commit or push were changed by this execution.
+
+**Quick manuscript impact — requested, executed/validated 2026-12-04:** before
+release preparation, Reg requested a quick check against the current paper
+`84d27ee` and supplement `af285e3`. Scratch run
+`runs/2026-12-04_150405_manuscript_impact/`, job `9916340`, exit 0 (70 s), freezes
+independent manuscript helpers/configuration. It reuses hash-verified PV/background
+products and unchanged confirmed profiles; no model-archive or p=1-estimator build.
+The existing functions reproduce saved p=1 census/direction/PV tables, environmental
+fits, ellipse alignment/intervals, composite means/intervals and Figure 11 bins/
+5,000-draw intervals within 1e-10. Then p=0.5 is evaluated with each workflow's
+own membership/QC/depth/binning and existing 1,000/500/5,000 whole-track draws.
+
+AE/CE medians: 18.6176/15.4807 to 19.3159/15.8613 km; normalised medians
+0.22824/0.21412 to 0.23689/0.22043. Valid tilt counts unchanged; directional days
+97,012 to 97,211. AE > CE and upstream > downstream orderings persist. Deep
+planetary AE aligned fraction 37.76 to 37.60%; CE opposed fraction 48.56 to 48.18%.
+Shallow topographic CE opposed fraction 47.60 to 48.14%; AE aligned/opposed remain
+22.39/26.23% under p=0.5. Relative AE/CE shallow means become 110.15/-173.44°.
+Subsurface rotation/deformation associations, their normalised versions and
+equatorward increase persist; environmental R² values change and need updating
+(notably normalised AE latitude 0.746 to 0.700 and beta 0.710 to 0.658).
+Major-axis alignment rises slightly: matched surface AE/CE 0.309/0.195 to
+0.318/0.203; depth/deformation ordering persists. Accepted layer-contrast Figure 11
+retains its non-monotonic, non-universal pattern. Surface-contrast sensitivity was
+not rerun and remains a refresh check. Across every composite level/regime/polarity,
+largest mean-component change is 0.05877 km, deepest-level 0.04333 km; quoted deepest
+CI zero-crossing interpretations persist. These comparisons support continuity of
+the checked central findings, not estimator optimality or unchanged every detail.
+
+Current paper Delta schematic is **Figure 2**, historically called Figure 3 by its
+generator; its independent kernel still hard-codes p=1. Isolated exponent-only
+illustration matches both saved methods: fitted distance 3.593 to 3.353 km;
+projected extent 14.499 to 13.460 km because the projection axis also changes.
+Methods, source implementation and captions require coordinated user-directed
+refresh. Current Figures 4–6 and 10–16 depend on tilt; Figures 1/3/7–9 are unaffected
+by this change. Existing canonical figures, topic outputs and both text checkouts
+remain unchanged (114 protected file hashes checked). Review artifacts:
+`outputs/report.md`, paired CSVs and overview/controls/composite PNG/PDF comparisons;
+`manifest.json`, `outputs/validation.json`, `review_manifest.json` document checks.
+No source promotion, manuscript edit, commit, push or release performed.
+
+**Release preparation after acceptance — implemented/validated:** software
+v0.2.0 commit `95f0cc3` and annotated tag pushed/verified. Reserved DOIs supplied
+by Reg: software `10.5281/zenodo.24812116`, SEACOFS v1.1.0
+`10.5281/zenodo.24812121`. Job `9916883` (exit 0, 1:51) verifies all retained
+inputs, maps 21 runtime files/configuration to the generation snapshot, passes
+12 tests and builds source/data archives. All 941 data-package members and CRCs
+verified; CFF schema/reference checks pass. Run
+`runs/2026-12-04_153950_release_preparation/` contains build/test logs, package
+verification, source mapping and the self-contained `handoff_bundle/` for watched
+Mac upload. All 20 handoff hashes checked; 114 manuscript/topic/figure files remain
+unchanged. No new Zenodo upload/publication, GitHub Release or AVISO metadata edit
+performed. Detailed release identities and remaining steps are in the evaluation
+record; this preparation does not add scientific calculations or manuscript edits.
 
 ## Rose scaling and 2×2 layout trials (2026-12-01)
 
