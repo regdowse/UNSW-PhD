@@ -1,6 +1,6 @@
 # Manuscript coordination
 
-Current-state check: **2026-12-01** (Australia/Sydney). Scope: manuscript and its
+Current-state check: **2026-12-04** (Australia/Sydney). Scope: manuscript and its
 analyses. Historical review branches and pre-refresh tags remain recovery points;
 the current text references are the local `main` checkouts listed in resources.
 
@@ -29,9 +29,12 @@ the current text references are the local `main` checkouts listed in resources.
   remain untouched, so user upload is pending. Figure 3 uses “Inner-core mean”
   without a colon; Figure 9 has only the mathematical x-label and its Topographic
   heading moved left. Targeted renderer and checks: [analysis usage](workflow/README.md).
-- Main paper pulled on user request 2026-12-01: **`38d1bb7`**. Recent substantive
-  corrections and style edits are now checked against actual source, including
-  Figure 11 numbers/image and the Roughan/composite comparisons. See
+- Both text repositories pulled on user request 2026-12-04: main paper
+  **`84d27ee`** (from `38d1bb7`), supplement **`af285e3`** (from `04a2301`).
+  Both fast-forwarded and are clean on `main`. Main-paper text, bibliography and
+  figure assets changed; supplementary `main.tex` changed. New content has not
+  yet been reviewed. Earlier Figure 11/Roughan/composite checks apply to
+  `38d1bb7`. See
   [review status](revision/checklist.md#current-shane-and-final-supervisor-review-2026-12-01).
 - Supplement wording and the AGU timestamp footer were finalised on request
   and pushed, with a detection-paragraph placement correction in `04a2301`. The PDF is linked from the
@@ -68,9 +71,20 @@ the current text references are the local `main` checkouts listed in resources.
   qualifications. Remaining suggestions are pending user implementation: terminology,
   a few generic phrases, missing abstract space, Text S1 grammar/editor URL and a
   caption typo. No new science or wholesale rewrite is requested.
-- No new science task or data rebuild is pending merely because this handoff exists.
-  Resume the user's next request using these records; do not automatically pull,
-  compile, regenerate caches or resolve review threads.
+- Active methods evaluation (2026-12-04): compare released Delta p=1 with candidate
+  p=1/2 in scratch, preserving production code, datasets and manuscript sources.
+  Published input hashes/settings verified; the unchanged p=1 benchmark matched
+  all 450 rows from 12 complete tracks (290 finite, 160 missing). Reg clarified:
+  use the published local p=1 table directly; recompute only p=1/2. No further
+  dataset download or full p=1 rerun is needed. Full p=1/2 job `9915532` completed
+  and initial paired tables/checks are validated: 120,348 rows with identical
+  missingness, median absolute distance change 0.724 km; 1,234 upward/1,035 downward
+  5 km crossings. Inspect profile/weight changes and manuscript-facing consequences
+  next; no method change has been accepted for manuscript.
+  Exploratory code and products stay in scratch until later promotion is agreed.
+  See [evaluation plan](workflow/delta_weighting_evaluation.md) and the
+  [experiment record](workflow/experiments.md#delta-weighting-baseline-verification-2026-12-04).
+  Do not automatically compile manuscripts, rebuild other caches or resolve threads.
 
 - [Resources](resources.md): text/code repositories, revision snapshots and analysis outputs.
 - [Revision checklist](revision/checklist.md): one checklist for both manuscripts and supervisor feedback.

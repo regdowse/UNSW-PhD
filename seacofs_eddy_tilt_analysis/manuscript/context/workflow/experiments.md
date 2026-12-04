@@ -1,6 +1,6 @@
 # Manuscript experiment register
 
-Maintained with the project; last checked 2026-12-01. This records substantive
+Maintained with the project; last checked 2026-12-04. This records substantive
 questions and decisions, not a transcript. Read the relevant entry before extending
 an experiment. Update it when evidence, acceptance or manuscript status changes.
 An unselected experiment is still useful context; absence of a selected figure is
@@ -11,6 +11,84 @@ coordinates/depth support; estimator/weighting/uncertainty; input/run identities
 code/settings/checks/commands; result and limits; user decision; manuscript status;
 remaining action. Unknowns stay explicit. Link numerical evidence rather than
 copying a growing catalogue of statistics into this register.
+
+## Delta weighting baseline verification (2026-12-04)
+
+**Question/rationale:** can the released Delta estimator be reproduced before
+assessing a weaker temporal-variance weighting, p=1/2 instead of p=1? The idealised
+eddy motivates sensitivity testing, not adoption. **Status:** published input
+identity, complete-track p=1 benchmark and full p=0.5 recomputation executed and
+saved-output checks validated. Initial paired numerical comparison is available;
+profile/weight interpretation and manuscript consequences remain pending. No
+method change accepted for manuscript or published releases.
+
+**User scope:** all exploratory code, settings and outputs live in scratch at
+`/srv/scratch/z5297792/eddy_tilt_methods/delta_weighting/`. Later promotion of selected
+reproducible code into `manuscript/` is deferred to the manuscript-implementation
+stage. Production pipeline, input tables and text/assets remain unchanged. See
+[evaluation plan](delta_weighting_evaluation.md) for the protocol and access/provenance details.
+
+**Definitions:** use full confirmed tracks and released profile QC; preserve centred
+five-calendar-day Gaussian sigma 1 day, reference-day support, 10 m intervals,
+1000 m cap, 200 m minimum fitted span/five points, epsilon 1e-10 km², horizontal km
+and depth m PCA scaling, and deep-to-shallow compass bearing with 20-degree offset.
+The released tilt stage does not consult `min_track_length_days`; no new filter
+was added. Comparisons outer-join `(Eddy, Day)`, retain missingness and compare
+directions circularly (absolute tolerances 1e-9 km/1e-7 degrees).
+
+**Evidence:** `reference/published_2026-12-04/verification.json` records exact
+published SHA-256 matches for the local confirmed profiles, tilt and surface
+table; pipeline archive MD5/kernel SHA-256 verified, generation config identical.
+Dataset documentation/checksum members were fetched via HTTPS ZIP byte ranges
+and CRC32/SHA-256 checked where listed; full dataset ZIP MD5 was not verified.
+Benchmark `runs/2026-12-04_110057_baseline_benchmark/` retains source/settings,
+PBS script/log, paired tables, all mismatches, metadata and report. Job `9915342`
+exited 0 on `k156`. Three comparator checks and all eight output hashes passed.
+
+**Result/limits:** 12 deterministic complete tracks across polarity/lifetime thirds
+and gap/missing stress cases reproduced all 450 rows: 290 finite distances/bearings
+exactly and 160 missing in both tables. This is not a representative impact sample.
+All 120,348 population row keys agree with calendar-bound eligibility, across 3,097
+eddies; this does not establish full numerical reproduction. Kernel time 3.85 s,
+PBS wall time 10 s and about 0.67 GB memory. Estimated full p=1 serial kernel cost
+17.1 minutes (observed-rate envelope 13.8–18.5 minutes; not a confidence interval,
+excluding I/O/parallel overhead). Candidate runtime was unmeasured at that
+benchmark stage; actual timing is recorded below.
+
+**Updated instruction (2026-12-04):** Reg trusts the released p=1 code and results.
+Use the checksum-verified local published p=1 table directly; no full p=1 rerun or
+further dataset download is required. This supersedes the initial handover's full
+baseline reproduction requirement; the completed benchmark remains evidence.
+
+**Implemented/executed/validated:** full candidate run
+`runs/2026-12-04_112554_full_p05/`, job `9915532`, 8 CPUs/8 GB/15 minutes. The
+isolated kernel changes exactly one line (`1/(variance + eps)` to
+`1/(variance + eps)**0.5`); exact diff and MIT licence retained. Five synthetic
+distance/bearing/support/gap/zero checks passed. Job exited 0 on `k186`, PBS wall
+time 84 s; compute wall 74.44 s/summed worker kernel 593.00 s. No full p=1 rerun.
+
+**Full-population paired result:** all 3,097 confirmed tracks computed; 120,348
+rows, 106,865 finite (3,058 eddies), 13,483 missing in each version; zero key,
+finite/missing state or boundary mismatches. Eddy-day marginal medians: 16.9249 km
+p=1 and 17.4743 km p=0.5; median paired distance change +0.0529 km, median absolute
+change 0.7243 km (95th percentile 7.2076 km; maximum 80.0156 km). Among 95,977 days
+eligible in both versions (distance >=5 km), median absolute circular direction
+change 1.3417 degrees (95th percentile 12.3298 degrees). Threshold crossings:
+1,234 up/1,035 down, affecting 1,138 eddies; eligibility 97,012 to 97,211 days.
+These are descriptive day-weighted results; no inferential or manuscript-stability
+claim. Per-eddy summaries are retained; uncertainty/profile interpretation pending.
+
+All nine saved table hashes, input hashes, keys, finite masks, paired differences
+and threshold counts were independently rechecked. Evidence in the candidate run:
+`report.md`, `metadata.json`, `validation.json`, paired/output Parquet, crossing,
+per-eddy, quantile/outlier tables, `figures/p1_p05_initial_diagnostics.png` and
+run-local source/licence/patch/settings. Bulk products stay in scratch.
+
+**Next:** discuss paired results, inspect representative/extreme profiles and weight
+concentration, then assess whole-eddy uncertainty and manuscript-facing consequences.
+Any production/release change requires later review. Reg authorised a context-only
+commit/push on 2026-12-04; evaluation code/products remain in scratch. Production
+pipeline, dataset and manuscript files remain unchanged.
 
 ## Rose scaling and 2×2 layout trials (2026-12-01)
 

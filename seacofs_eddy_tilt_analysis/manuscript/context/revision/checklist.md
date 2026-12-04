@@ -1,9 +1,15 @@
 # Coordinated manuscript revision
 
-The main paper `main` was pulled on user request on 2026-12-01 from
-`47ea804` to **`38d1bb78e0f06e52ae2050eacbd6d33abc62e5c0`** (clean). The supplement
-was fast-forwarded on user request on 2026-12-02 from `f0bb769` to **`268d454`**
-(clean). This review prepares the main
+Both text repositories were pulled on user request on 2026-12-04. Main-paper
+`main` fast-forwarded from `38d1bb7` to
+**`84d27eef4987ac9531cd855f04ae56b6cea281f5`**; supplementary `main` fast-forwarded
+from `04a2301` to **`af285e3c1f492208a3848e951891ca37a44b88f4`**. Both checkouts
+are clean and match fetched `origin/main`. The main-paper update changes text,
+bibliography and figure assets; the supplement changes `main.tex`. This was a
+synchronisation only: no new content/figure verification or compilation was
+performed. Earlier verification below retains its dated revision scope.
+
+The ongoing review prepares the main
 paper for the final supervisor's feedback, with emphasis on accessible terminology
 and Shane's concern about repetitive, generic or overly qualified prose.
 

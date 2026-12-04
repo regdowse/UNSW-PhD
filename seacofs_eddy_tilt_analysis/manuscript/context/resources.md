@@ -1,17 +1,18 @@
 # Resources
 
-Updated 2026-12-02 (Australia/Sydney). The supplement was pulled on request today;
-the main paper was last pulled on request 2026-12-01. Older pipeline identities are dated evidence, not a fresh remote check
+Updated 2026-12-04 (Australia/Sydney). Both text repositories were fast-forward
+pulled on request today and are clean on `main`. The new text and assets have not
+yet received a scientific/content review. Older pipeline identities are dated evidence, not a fresh remote check
 or proof of the dataset-producing revision. Update when a review baseline changes.
 
 ## Text and code repositories
 
 | Resource | Repository / entry point | Checked `main` revision |
 |---|---|---|
-| Main paper | [Tilting-of-Mesoscale-Ocean-Eddies-in-The-Tasman-Sea](https://github.com/regdowse/Tilting-of-Mesoscale-Ocean-Eddies-in-The-Tasman-Sea), `agujournaltemplate.tex` | `38d1bb78e0f06e52ae2050eacbd6d33abc62e5c0` (pulled 2026-12-01) |
-| Supplementary manuscript | [seacofs_eddy_dataset_modular](https://github.com/regdowse/seacofs_eddy_dataset_modular), `main.tex`, `references.bib`, `Figures/` | `04a2301177a0c201d7c99f8ca1ec9e962d9e224a` (detection paragraph corrected) |
+| Main paper | [Tilting-of-Mesoscale-Ocean-Eddies-in-The-Tasman-Sea](https://github.com/regdowse/Tilting-of-Mesoscale-Ocean-Eddies-in-The-Tasman-Sea), `agujournaltemplate.tex` | `84d27eef4987ac9531cd855f04ae56b6cea281f5` (pulled 2026-12-04) |
+| Supplementary manuscript | [seacofs_eddy_dataset_modular](https://github.com/regdowse/seacofs_eddy_dataset_modular), `main.tex`, `references.bib`, `Figures/` | `af285e3c1f492208a3848e951891ca37a44b88f4` (pulled 2026-12-04) |
 | Dataset pipeline | [ocean-eddy-pipeline](https://github.com/regdowse/ocean-eddy-pipeline), `README.md`, `config/local.yaml`, `src/seacofs_eddy_dataset/` | `f95e42b33a8e30318f119a8bff74f041c1a2a780` |
-| Local analysis/workspace | [UNSW-PhD](https://github.com/regdowse/UNSW-PhD), `seacofs_eddy_tilt_analysis/manuscript/` | `6ae03db` before this handoff update; working-tree changes are separate |
+| Local analysis/workspace | [UNSW-PhD](https://github.com/regdowse/UNSW-PhD), `seacofs_eddy_tilt_analysis/manuscript/` | `d8b0cd7` before the 2026-12-04 context update; later context changes are separate |
 
 Local workspace: `/home/z5297792/UNSW-PhD`.
 
@@ -28,13 +29,15 @@ Local workspace: `/home/z5297792/UNSW-PhD`.
 - Main-paper editing checkout: `manuscript/text/main-paper/`.
 - Supplementary-text editing checkout: `manuscript/text/supplement/`.
   These are independent Git repositories. Main paper is clean on `main` at
-  `38d1bb78e0f06e52ae2050eacbd6d33abc62e5c0`, fetched/fast-forwarded on user request
-  2026-12-01; supplement is clean on `main` at
-  `04a2301177a0c201d7c99f8ca1ec9e962d9e224a` (detection paragraph corrected).
+  `84d27eef4987ac9531cd855f04ae56b6cea281f5`, fetched/fast-forwarded on user request
+  2026-12-04 from `38d1bb7`; supplement is clean on `main` at
+  `af285e3c1f492208a3848e951891ca37a44b88f4`, fast-forwarded the same day from
+  `04a2301`.
   Both are read-only references. Later Overleaf edits are not assumed synchronised.
-  Figure 11 image and prior numerical/wording corrections were verified in this
-  revision. Current terminology/final-supervisor suggestions are pending; see the
-  revision checklist.
+  Figure 11 image and prior numerical/wording corrections were verified at
+  `38d1bb7`. The latest pull changes main-paper text, bibliography and figure
+  assets, and supplementary `main.tex`; content verification against prior
+  suggestions and analysis remains pending. See the revision checklist.
   `manuscript/text/` is ignored by the
   enclosing analysis repository. Both live on shared storage. Never keep the
   sole editing checkout in node-local `/tmp`.
@@ -125,6 +128,13 @@ topic JSON files. Independent derived products:
 - PV: `/srv/scratch/z5297792/eddy_tilt_manuscript/surface_pv/surface_fit_v1/`.
 - Background: `/srv/scratch/z5297792/eddy_tilt_manuscript/background_flow/monthly_v1/`.
 - Model archive: `/srv/scratch/z3533156/26year_BRAN2020/`.
+
+Exploratory Delta weighting evaluation (2026-12-04): source/settings/products are
+entirely in `/srv/scratch/z5297792/eddy_tilt_methods/delta_weighting/` for now.
+Candidate run `runs/2026-12-04_112554_full_p05/` contains the full p=0.5 tilt table,
+paired diagnostics/report and provenance. Baseline is the verified local published
+p=1 table, used directly. See the [evaluation record](workflow/delta_weighting_evaluation.md)
+for status and limits; no production or manuscript method change is accepted.
 
 ## Supervisor feedback and backups
 
