@@ -31,7 +31,7 @@ def increments(track, depth_int=10, max_depth=1000):
 
 
 def fit_snapshot(dx, dy, day, sigma=None, half_window=3, min_depth_range=200,
-                 min_points=5, bearing_offset=20.0, eps=1e-10):
+                 min_points=5, bearing_offset=20.0, eps=1e-10, weight_power=0.5):
     """Fit only intervals supported by the reference day, before reconstruction.
 
     Increment rows exist only when both interval endpoints lie within that
@@ -39,6 +39,8 @@ def fit_snapshot(dx, dy, day, sigma=None, half_window=3, min_depth_range=200,
     cannot add shallower or deeper intervals, or stand in for a missing day.
     Upper-interval depth labels and all other fit conventions are retained.
     """
+    if not np.isfinite(weight_power) or weight_power < 0:
+        raise ValueError('Weight power must be finite and nonnegative')
     if sigma is not None and (not np.isfinite(sigma) or sigma<=0):
         raise ValueError('Temporal sigma must be finite and positive, or None')
     days = np.arange(day - half_window, day + half_window + 1)
@@ -58,7 +60,7 @@ def fit_snapshot(dx, dy, day, sigma=None, half_window=3, min_depth_range=200,
     mx,my=mean(x),mean(y)
     vx,vy=x.var(axis=1),y.var(axis=1)
     trace = pd.DataFrame({'x': mx.cumsum(), 'y': my.cumsum(),
-                          'weight': 1/(vx + vy + eps),
+                          'weight': 1/(vx + vy + eps)**weight_power,
                           'mean_dx_km':mx,'mean_dy_km':my,'variance_dx_km2':vx,
                           'variance_dy_km2':vy,'contributing_days':(x.notna()&y.notna()).sum(axis=1)})
     trace['Depth'] = trace.index

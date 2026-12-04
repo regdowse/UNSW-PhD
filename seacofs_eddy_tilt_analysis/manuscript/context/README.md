@@ -20,11 +20,21 @@ the current text references are the local `main` checkouts listed in resources.
 
 - Current discussion (2026-12-04): Reg requested committing/pushing pending project
   updates, then a manuscript-analysis/test refresh using the existing unsuffixed
-  p=0.5 dataset paths. Refresh implementation is proposed, not executed. Update the
-  independent Delta illustration/configuration and meaningful method regressions;
-  preserve p=1 as an explicit reference. Retain existing figure styles/accepted
-  overrides, snapshot old outputs, reuse unchanged PV/background products and
-  regenerate affected figures/reports. Paper/supplement text remains user-managed;
+  p=0.5 dataset paths. Original products are now archived/verified (214 files) at
+  `eddy_tilt_manuscript/archives/p1_dataset-v1.0.0_2026-12-04/` in scratch.
+  The independent Delta illustration/configuration defaults to p=0.5, with explicit
+  p=1 support and numerical regressions; all 53 manuscript tests pass. Reg reviewed
+  new candidates and chose to retain Eddy 2191 / Day 7923.
+  Candidate screening/previews are executed/validated in scratch (job `9917080`):
+  240 screened fits match saved p=0.5; six distinct tracks shortlisted. See
+  `eddy_tilt_manuscript/illustration_candidates/2026-12-04_163255_p05/` for x/y
+  overview and original-style previews; alternatives remain preserved as unselected
+  evidence. The retained example is now regenerated with p=0.5: fitted tilt
+  3.353447 km, projected extent 13.460419 km. Canonical PNG, topic report/tables and
+  notebook inline outputs are refreshed and match saved tilt; original style retained.
+  The paper checkout/asset remains unchanged. Broader refresh remains pending;
+  reuse unchanged PV/background products and retain accepted styles/overrides.
+  Paper/supplement text remains user-managed;
   no text-repository editing exception was requested in this discussion.
 - Figures 2–17 have independent manuscript workflows. Figure 11 now has an accepted
   experimental override: layer-mean zonal contrast, combined map, signed zonal tilt
@@ -138,8 +148,9 @@ the current text references are the local `main` checkouts listed in resources.
   three comparison plots stay in scratch; all 114 protected text/assets, figures
   and topic outputs remain byte-identical. Current paper numbering differs from
   old topic labels: Delta schematic is Figure 2, composites Figure 16. The
-  independent manuscript Delta kernel still uses p=1 and needs an explicit update
-  before regeneration. Surface-contrast background sensitivity was not rerun.
+  independent manuscript Delta kernel used p=1 at that review; its p=0.5 update
+  and new candidate review are recorded above. Surface-contrast background
+  sensitivity was not rerun.
 - Release focus accepted by Reg after the impact review: happy with code and
   dataset; next work is preparing/publishing new versions, with README/citation/
   release-metadata updates. Discussed targets are software v0.2.0 and dataset

@@ -227,6 +227,55 @@ unchanged. No new Zenodo upload/publication, GitHub Release or AVISO metadata ed
 performed. Detailed release identities and remaining steps are in the evaluation
 record; this preparation does not add scientific calculations or manuscript edits.
 
+## New Delta illustration candidates (2026-12-04)
+
+**Question:** find readable alternatives for current paper Figure 2 after adoption
+of p=0.5. **Status:** implemented/executed/validated; Reg chose to retain the
+original Eddy 2191 / Day 7923 after reviewing alternatives.
+Before edits, all original figures, seven topic outputs/configurations and figure
+experiment source/evidence/products were independently copied and SHA-256 verified
+at scratch `eddy_tilt_manuscript/archives/p1_dataset-v1.0.0_2026-12-04/`:
+214 files / 287,921,194 bytes, source `f8311b6`. Archive README/manifest preserve
+the distinction between historical manifests' paths and the relocated p=1 inputs.
+
+Independent manuscript estimator/config now defaults to p=0.5 with explicit 1.0,
+finite/nonnegative validation and retained epsilon placement/support/PCA/bearing
+conventions. Two additional regression tests lock both nonlinear numerical fits
+and the sub-epsilon case; 53 manuscript tests pass. Notebook intro updated only;
+during screening, saved outputs remained unchanged and were marked pre-refresh.
+The later retained-case refresh is recorded below.
+
+`tilt_method/review_candidates.py` screens saved 10–40 km tilts with finite surface
+profiles reaching ≥600 m, ≥8 actual levels and all five days supporting the reference
+range. Eligible AE/CE days: 20,445/20,489, from 1,092/1,333 tracks. For each eddy,
+choose the day nearest 20 km, then sample 120 tracks per polarity (seed 20261204).
+The 240 independent fits all reproduce saved p=0.5 distances/bearings (1e-9 km
+absolute/relative and 1e-7° circular tolerances). Six distinct tracks selected by
+explicit readability scores targeting straighter/curved/variable daily shape for
+each polarity. This is a targeted illustration search, not a representative sample
+or an estimator-superiority test. No ranking by p=1→p=0.5 improvement is used.
+
+Run: scratch `eddy_tilt_manuscript/illustration_candidates/2026-12-04_163255_p05/`,
+PBS `9917080` on k001, exit 0, 25 s. Frozen source/config and selection/metric CSVs,
+x/depth+y/depth overview and six unchanged-style three-panel previews retained.
+All archive/output hashes checked; canonical figures/topic outputs and saved
+notebook outputs preserved. View/inspection suggests D (CE 2719 / Day 9569,
+20.0 km fit vs 30.5 km projected extent) for curvature/measurement contrast, or
+F (CE 1790 / Day 6727, 20.9 vs 23.0 km) for a simpler explanation. These suggestions
+were suggestions only. Reg chose the original example instead.
+
+**Retained case refresh — executed/validated:** canonical `figures/delta_schematic.png`,
+`tilt_method/outputs/` and notebook outputs regenerated with p=0.5, retaining the
+three-panel plotting style and Eddy 2191 / Day 7923. Fitted tilt 3.353447 km,
+bearing 68.625826°, projected extent 13.460419 km; saved-distance and circular
+bearing agreement pass 1e-9 km / 1e-7°. The projected extent changes because the
+projection axis changes; constituent profiles remain unchanged. Figure visually
+checked; notebook executed with myenv310 without errors. Only this topic/figure
+and its configuration differ from the original product archive; paper asset
+SHA remains unchanged. User caption/asset update pending: 3.6→3.4 km tilt and
+14.5→13.5 km projected extent. Evidence: `retained_example_refresh.json` in the
+candidate run and the fresh topic manifest. Broader refresh/text edits remain pending.
+
 ## Rose scaling and 2×2 layout trials (2026-12-01)
 
 **Question:** should roses use counts or percentages, should the offshore roses in

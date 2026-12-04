@@ -51,7 +51,28 @@ class TiltMethodTests(unittest.TestCase):
         a=result['trace']
         self.assertAlmostEqual(a.mean_dx_km.iloc[0],.1*w[2]/w.sum())
         self.assertAlmostEqual(a.variance_dx_km2.iloc[0],np.var([0,0,.1,0,0],ddof=1))
-        self.assertAlmostEqual(a.weight.iloc[0],1/(np.var([0,0,.1,0,0],ddof=1)+1e-10))
+        self.assertAlmostEqual(a.weight.iloc[0],1/np.sqrt(np.var([0,0,.1,0,0],ddof=1)+1e-10))
+
+    def test_nonlinear_published_and_updated_regressions(self):
+        # Independent numeric references; first-interval variance is below epsilon.
+        x=np.array([.2,.4,-.1,.3,.6]);y=np.array([.1,-.2,.4,.1,-.3])
+        ax=np.array([1e-6,.1,.5,.2,.05]);ay=np.array([2e-6,.02,.04,.1,.3])
+        p=pd.concat([pd.DataFrame(dict(Eddy=1,Day=day,Depth=np.arange(0,51,10),
+            xc=np.r_[0,np.cumsum(x+(day-2)*ax)],yc=np.r_[0,np.cumsum(y+(day-2)*ay)]))
+            for day in range(5)],ignore_index=True)
+        for power,expected in [(1.,(1.1074374837319254,289.8450576284933)),
+                                (.5,(1.051820352710479,284.3579901113863))]:
+            a=self.settings();a.update(max_depth_m=50,min_depth_range_m=40,weight_power=power)
+            s=t.calculate(p,2,a)['summary']
+            np.testing.assert_allclose([s['TiltDis_km'],s['TiltDir_deg']],expected,rtol=1e-11,atol=1e-11)
+
+    def test_default_power_and_invalid_powers(self):
+        a=self.settings();default=t.calculate(self.fixture(),2,a)
+        a['weight_power']=.5;explicit=t.calculate(self.fixture(),2,a)
+        pd.testing.assert_frame_equal(default['trace'],explicit['trace'])
+        for power in [-.5,np.nan,np.inf]:
+            a['weight_power']=power
+            with self.assertRaises(ValueError):t.calculate(self.fixture(),2,a)
 
     def test_daily_translation_does_not_change_fit(self):
         p=self.fixture();first=t.calculate(p,2,self.settings())

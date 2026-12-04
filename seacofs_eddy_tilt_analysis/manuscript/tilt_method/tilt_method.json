@@ -15,7 +15,8 @@
     "min_depth_range_m": 200,
     "min_points": 5,
     "bearing_offset_deg": 20.0,
-    "variance_epsilon": 1e-10
+    "variance_epsilon": 1e-10,
+    "weight_power": 0.5
   },
   "plot": {
     "size_inches": [

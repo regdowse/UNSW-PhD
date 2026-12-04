@@ -26,18 +26,21 @@ paper `84d27ee` / supplement `af285e3`, scratch run
 compares p=0.5; checked central findings persist. See
 [experiment evidence](../workflow/experiments.md#delta-weighting-baseline-verification-2026-12-04).
 
-- Pending: Methods exponent -1/2 (epsilon inside), Delta schematic source/settings
-  and current Figure 2 caption, and eventual software/dataset release references.
+- Implemented/executed/validated: Delta schematic source/config/tests and canonical
+  PNG/report/notebook use p=0.5; user retained Eddy 2191 / Day 7923.
+- Pending user text/assets: Methods exponent -1/2 (epsilon inside), Figure 2
+  caption/asset (3.4 km tilt; 13.5 km projected extent), and release references.
 - Pending: abstract/key-point/results/conclusion median values (AE 19.3 km,
   CE 15.9 km), normalised medians, tail fractions, directional sample counts,
   regional bearings/percentages, PV-direction samples and fractions, alignment
   scores, environmental R² and composite values/intervals.
-- Pending: refresh current Figures 2/4–6/10–16, preserving accepted plotting styles
+- Pending: refresh current Figures 4–6/10–16, preserving accepted plotting styles
   and overrides. Figures 1/3/7–9 are unaffected by the weighting change.
 - Pending: recheck surface-contrast background sensitivity during the refresh;
   the accepted layer-contrast Figure 11 comparison has been recalculated.
-- No wording/asset edits applied; both text checkouts and existing canonical
-  analysis outputs remain unchanged. This review did not authorise releases.
+- Both text checkouts/assets remain unchanged. Canonical Delta illustration outputs
+  are refreshed; other analysis outputs remain unchanged. Release preparation was
+  authorised separately below.
 
 Subsequent user-authorised release preparation is complete: source `95f0cc3`,
 tag `v0.2.0` pushed, reserved software DOI `10.5281/zenodo.24812116` and data

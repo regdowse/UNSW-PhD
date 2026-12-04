@@ -114,9 +114,21 @@ selection audit and writing report go to `background/outputs/`. This topic uses
 monthly climatological model fields and the shared deep-planetary selection.
 The archive build additionally uses joblib for file-level parallel processing.
 
-Tilt method: run `tilt_method/tilt_method.ipynb`, or
+Tilt method: current paper Figure 2 (historically Figure 3). The local estimator
+now defaults to `weight_power: 0.5`, with explicit 1.0 preserving the old method;
+all 53 manuscript tests pass. Original p=1 products are archived in scratch (see
+resources). Reg retained Eddy 2191 / Day 7923 after candidate review. Its canonical
+PNG/report/tables and notebook outputs are now refreshed using p=0.5, preserving
+the existing style; other topic outputs still predate the refresh. To render
+alternative candidates only, run
+`python tilt_method/review_candidates.py --output /path/to/new/scratch/run` on a
+compute node; this saves diagnostic x/y plots and original-style previews without
+writing canonical outputs. Exact selection rules and input/source hashes accompany
+the run. The accepted example ID stays in the existing JSON.
+
+Run `tilt_method/tilt_method.ipynb`, or
 `python tilt_method/tilt_method.py` from manuscript. Settings are in the matching
-JSON. Figure 3 pins Eddy 2191 / Day 7923, recomputes the five-day delta fit from
+JSON. Figure 2 currently pins Eddy 2191 / Day 7923, recomputes the five-day delta fit from
 confirmed centres and compares it with saved tilt. Original plotting style is
 retained. The PNG is in `figures/`; concise writing report and calculation-step tables are in
 `tilt_method/outputs/`. No scratch build or legacy/production imports are needed.

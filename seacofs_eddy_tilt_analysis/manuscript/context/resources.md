@@ -104,6 +104,29 @@ operations, while any final provenance statement should retain the qualification
 
 ## Analysis and writing evidence
 
+Pre-refresh p=1 manuscript product archive (executed/verified 2026-12-04):
+`/srv/scratch/z5297792/eddy_tilt_manuscript/archives/p1_dataset-v1.0.0_2026-12-04/`.
+214 files / 287,921,194 bytes copied independently and SHA-256 checked: all
+canonical figures, seven topic output folders/configurations and figure experiment
+source/settings/evidence/products preserving accepted overrides. Source commit
+`f8311b6`; `manifest.json`, `checksums.sha256` and README identify the snapshot.
+Historical manifests retain original absolute paths; resolve p=1 data inputs to
+the separate dataset v1.0.0 archive, since the unsuffixed input root is now p=0.5.
+
+New Delta illustration review (executed/validated 2026-12-04):
+`/srv/scratch/z5297792/eddy_tilt_manuscript/illustration_candidates/2026-12-04_163255_p05/`.
+Entry points: `outputs/figures/candidate_xy_overview.png`, six A–F original-style
+schematic PNGs, `shortlist.csv`, `screened_candidates.csv` and README. Frozen
+source/config, submission/PBS/run logs, output manifest and `validation.json`
+identify the calculation. All 240 screened fits match saved p=0.5 distance/bearing;
+Reg retained original Eddy 2191 / Day 7923; alternative D/F and others remain
+unselected evidence. The retained case canonical PNG, report/tables and notebook
+are now refreshed with p=0.5 (3.353447 km fit, 13.460419 km extent). Real-data
+checks match saved tilt; only this topic/figure has been regenerated. Paper checkout
+asset remains p=1, awaiting user update. Evidence: run-level
+`retained_example_refresh.json`. New local helper:
+`tilt_method/review_candidates.py`; defaults/tests now use p=0.5 with explicit p=1.
+
 Most entries below are standard topic workflows with notebook, JSON settings,
 Python code and an `outputs/` folder containing numerical tables,
 `report.md` and a provenance manifest. Final PNG figures are centralised in

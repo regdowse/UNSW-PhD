@@ -52,6 +52,15 @@ and overrides. Canonical figures, topic outputs and both text repositories remai
 unchanged. Surface-contrast background sensitivity remains to be checked during
 refresh. Detailed evidence/limits are in the experiment/evaluation records.
 
+## Retained Delta illustration (2026-12-04)
+
+Delta illustration decision (2026-12-04): after six alternative previews, Reg
+retained Eddy 2191 / Day 7923. Its analysis PNG/report/tables and notebook are now
+refreshed with p=0.5, preserving the original layout; fit/extent round to 3.4/13.5 km.
+The original p=1 products are archived. Paper text/asset update remains user-managed;
+other manuscript topics have not yet been regenerated. Evidence and unselected
+candidates are in the experiment register/resources.
+
 ## Current handoff and Figure 11 decision (2026-12-01)
 
 The user requested a maintained handoff focused on manuscript and its analyses,

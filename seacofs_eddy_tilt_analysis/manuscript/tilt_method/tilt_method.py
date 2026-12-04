@@ -29,6 +29,9 @@ def load_config(path):
     p=Path(c['output_dir']).expanduser();c['output_dir']=str(p if p.is_absolute() else path.parent/p)
     p=Path(c['figure_dir']).expanduser();c['figure_dir']=str(p if p.is_absolute() else path.parent/p)
     a=c['calculation'];num=a['window_days']
+    a.setdefault('weight_power',0.5)
+    if not np.isfinite(a['weight_power']) or a['weight_power']<0:
+        raise ValueError('Weight power must be finite and nonnegative')
     if not isinstance(num,int) or isinstance(num,bool) or num<3 or num%2!=1:
         raise ValueError('Use an odd window of at least three calendar days')
     for name in ['depth_interval_m','max_depth_m','min_depth_range_m','variance_epsilon']:
@@ -50,7 +53,8 @@ def calculate(profiles,day,a):
     dx,dy=kernels.increments(profiles,a['depth_interval_m'],a['max_depth_m'])
     fit=kernels.fit_snapshot(dx,dy,day,sigma=a['temporal_sigma_days'],half_window=a['window_days']//2,
         min_depth_range=a['min_depth_range_m'],min_points=a['min_points'],
-        bearing_offset=a['bearing_offset_deg'],eps=a['variance_epsilon'])
+        bearing_offset=a['bearing_offset_deg'],eps=a['variance_epsilon'],
+        weight_power=a.get('weight_power',0.5))
     if fit is None or not np.isfinite([fit['TiltDis'],fit['TiltDir']]).all() or fit['TiltDis']<=a['variance_epsilon']:
         raise ValueError('Example has insufficient reference/window support or zero fitted tilt')
     window=profiles[profiles.Depth.le(a['max_depth_m'])].copy()
@@ -110,7 +114,7 @@ def run(config_path=None):
         source_levels=('Depth','size'),within_cap_levels=('within_cap','sum'),source_max_depth_m=('Depth','max'))
     coverage.to_csv(out/'profile_support.csv')
     lines=['# Delta tilt method illustration','',
-        f'Figure 3: fixed Eddy {eddy}, reference Day {day}; calendar window {day-half}–{day+half}. '
+        f'Figure 2: Eddy {eddy}, reference Day {day}; calendar window {day-half}–{day+half}. '
         'This is an illustration, not a population sample; the directional-analysis ≥5 km '
         'threshold does not apply. Original three-panel layout, colours, curves, brackets and '
         'fit-weight ribbon retained.','',
@@ -124,8 +128,9 @@ def run(config_path=None):
         'variance weighting and cumulative reconstruction. Neighbouring days cannot extend '
         'the reference depth range.','',
         f'Gaussian temporal sigma {a["temporal_sigma_days"]} days; renormalise available-day '
-        'weights at each depth. Depth weights = 1/(sample variance of dx + sample variance '
-        f'of dy + {a["variance_epsilon"]:g}), using unweighted sample variance across days. '
+        'weights at each depth. Depth weights = (sample variance of dx + sample variance '
+        f'of dy + {a["variance_epsilon"]:g})**(-{a.get("weight_power",0.5):g}), '
+        'with epsilon inside the power and unweighted sample variance across days. '
         f'Contributing days per retained interval: {s["contributing_days_min"]}–{s["contributing_days_max"]}. '
         'Cumulatively sum mean increments and fit the leading singular vector of the '
         'weighted, centred (x, y, depth) coordinates, retaining production units: horizontal '

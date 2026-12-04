@@ -7,8 +7,11 @@ controls, Figure 14 ellipse alignment, Figure 15 environment and Figure 16
 composites.** The topic labels below retain older numbering. Generators/filenames
 identify the workflow; use the current paper order for edits and captions.
 The p=0.5 impact comparison lives in scratch, not in canonical outputs; see the
-Delta experiment record. `tilt_method/tilt_kernels.py` still implements p=1 and
-must be updated explicitly before regenerating the new-method schematic.
+Delta experiment record. `tilt_method/tilt_kernels.py` and configuration now
+default to p=0.5, retaining explicit p=1. After candidate review Reg retained
+Eddy 2191 / Day 7923; its canonical PNG/report and notebook are regenerated with
+p=0.5 (3.4 km fit, 13.5 km projected extent). Paper asset upload/caption update
+remain user-managed. Unselected candidate previews stay in scratch.
 
 2026-12-01 approved label/palette refresh: current paper Figures 3, 8, 9, 11,
 16 are reproduced together by `figure_experiments/notation_refresh/reproduce.py`;
