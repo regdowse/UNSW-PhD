@@ -1,9 +1,8 @@
 # Resources
 
-Updated 2026-12-04 (Australia/Sydney). Both text repositories were fast-forward
-pulled on request today and are clean on `main`. The new text and assets have not
-yet received a scientific/content review. Older pipeline identities are dated evidence, not a fresh remote check
-or proof of the dataset-producing revision. Update when a review baseline changes.
+Updated 2026-12-04 (Australia/Sydney). Both text repositories are clean on `main`
+after the approved Delta revision was pushed and verified remotely. Older pipeline
+identities record the checks made on the stated dates.
 
 ## Text and code repositories
 
@@ -19,8 +18,8 @@ are in scratch `reference/release_metadata_2026-12-04/` and
 
 | Resource | Repository / entry point | Checked `main` revision |
 |---|---|---|
-| Main paper | [Tilting-of-Mesoscale-Ocean-Eddies-in-The-Tasman-Sea](https://github.com/regdowse/Tilting-of-Mesoscale-Ocean-Eddies-in-The-Tasman-Sea), `agujournaltemplate.tex` | `84d27eef4987ac9531cd855f04ae56b6cea281f5` (pulled 2026-12-04) |
-| Supplementary manuscript | [seacofs_eddy_dataset_modular](https://github.com/regdowse/seacofs_eddy_dataset_modular), `main.tex`, `references.bib`, `Figures/` | `af285e3c1f492208a3848e951891ca37a44b88f4` (pulled 2026-12-04) |
+| Main paper | [Tilting-of-Mesoscale-Ocean-Eddies-in-The-Tasman-Sea](https://github.com/regdowse/Tilting-of-Mesoscale-Ocean-Eddies-in-The-Tasman-Sea), `agujournaltemplate.tex` | `f76c035a875d39e2f08f6e7044a91a46b186ae26` (pushed and verified 2026-12-04) |
+| Supplementary manuscript | [seacofs_eddy_dataset_modular](https://github.com/regdowse/seacofs_eddy_dataset_modular), `main.tex`, `references.bib`, `Figures/` | `75466839c306eecfcdccedd400dffe50ee1cf0c8` (pushed and verified 2026-12-04) |
 | Dataset pipeline | [ocean-eddy-pipeline](https://github.com/regdowse/ocean-eddy-pipeline), `README.md`, `config/local.yaml`, `src/seacofs_eddy_dataset/` | `95f0cc39ab886f6a27e2621b4686b5b4af1fb459`, annotated tag `v0.2.0`, both pushed/verified 2026-12-04; clean main; Zenodo unpublished |
 | Local analysis/workspace | [UNSW-PhD](https://github.com/regdowse/UNSW-PhD), `seacofs_eddy_tilt_analysis/manuscript/` | Base `207b0c5` for the p=0.5 refresh; staged source hashes are saved with the Katana run |
 
@@ -40,16 +39,11 @@ Local workspace: `/home/z5297792/UNSW-PhD`.
   runtime dependency of independent manuscript code.
 - Main-paper editing checkout: `manuscript/text/main-paper/`.
 - Supplementary-text editing checkout: `manuscript/text/supplement/`.
-  These are independent Git repositories. Main paper is clean on `main` at
-  `84d27eef4987ac9531cd855f04ae56b6cea281f5`, fetched/fast-forwarded on user request
-  2026-12-04 from `38d1bb7`; supplement is clean on `main` at
-  `af285e3c1f492208a3848e951891ca37a44b88f4`, fast-forwarded the same day from
-  `04a2301`.
-  Both are read-only references. Later Overleaf edits are not assumed synchronised.
-  Figure 11 image and prior numerical/wording corrections were verified at
-  `38d1bb7`. The latest pull changes main-paper text, bibliography and figure
-  assets, and supplementary `main.tex`; content verification against prior
-  suggestions and analysis remains pending. See the revision checklist.
+  These independent Git repositories are read-only references after the completed
+  one-off revision. Their pre-Delta baselines `84d27ee` and `af285e3` are preserved
+  under `pre-delta-p05-2026-12-04` on GitHub. The approved update changed both
+  LaTeX sources and bibliographies plus 11 main-paper PNGs. The Overleaf pull is
+  pending. See the revision checklist.
   `manuscript/text/` is ignored by the
   enclosing analysis repository. Both live on shared storage. Never keep the
   sole editing checkout in node-local `/tmp`.

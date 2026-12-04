@@ -18,6 +18,14 @@ the current text references are the local `main` checkouts listed in resources.
 
 ## Current state and next steps
 
+- Delta p=0.5 manuscript revision (2026-12-04): approved, implemented and pushed
+  to GitHub `main` as `f76c035` (main paper) and `7546683` (supplement). Both tips
+  were verified remotely. Changes include the revised weight and scaling
+  explanation, checked results, 11 replacement figures, and both Zenodo DOIs.
+  Recovery tags `pre-delta-p05-2026-12-04` retain the review bases `84d27ee`
+  and `af285e3`. Reg will pull the new revisions into Overleaf. See the
+  [revision checklist](revision/checklist.md#delta-p05-numerical-refresh-2026-12-04).
+
 - Manuscript analysis refresh (2026-12-04): executed and validated with the active
   p=0.5 dataset at the existing unsuffixed path. All seven notebooks and topic
   reports are current. The 16 main-paper PNGs are in `figures/` and packaged in
@@ -39,8 +47,8 @@ the current text references are the local `main` checkouts listed in resources.
   evidence. The retained example is now regenerated with p=0.5: fitted tilt
   3.353447 km, projected extent 13.460419 km. Canonical PNG, topic report/tables and
   notebook inline outputs are refreshed and match saved tilt; original style retained.
-  The paper and supplement checkouts remain read-only references; asset and
-  wording updates are user-managed.
+  The one-off Delta revision is recorded above. Text and assets normally remain
+  user-managed in the paper and supplement checkouts.
 - Current paper Figures 2–16 have independent manuscript workflows. The standard
   background run now generates the approved layer-mean and signed-zonal-tilt
   Figure 11 and calculates the matched surface-contrast sensitivity. The standard

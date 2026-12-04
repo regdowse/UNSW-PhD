@@ -23,6 +23,16 @@ Only main.tex changed, from baseline `dc9b106` to `f0bb769`, pushed to supplemen
 Q smoothing. This permission is now complete; the standard read-only policy
 again applies to both text checkouts.
 
+One-off exception agreed 2026-12-04 for the Delta p=0.5 update. Reg requested
+review PDFs first, then applying and pushing the reviewed main-paper and supplement
+sources, bibliographies and figure replacements for an Overleaf pull. The review
+used isolated copies based on main paper `84d27ee` and supplement `af285e3`.
+Reg approved the wording correction and requested the push. GitHub `main` is
+verified at `f76c035` and `7546683`. The exception is complete and the standard
+read-only policy applies again. Reg will pull the updated branches in Overleaf.
+See the [revision checklist](checklist.md#delta-p05-numerical-refresh-2026-12-04)
+for review status and evidence.
+
 ## Synchronise on request
 
 1. When the user wants Codex to see updated text, they push Overleaf to GitHub

@@ -1,36 +1,39 @@
 # Coordinated manuscript revision
 
-Both text repositories were pulled on user request on 2026-12-04. Main-paper
+The pre-Delta review baselines were pulled on user request on 2026-12-04. Main-paper
 `main` fast-forwarded from `38d1bb7` to
 **`84d27eef4987ac9531cd855f04ae56b6cea281f5`**; supplementary `main` fast-forwarded
-from `04a2301` to **`af285e3c1f492208a3848e951891ca37a44b88f4`**. Both checkouts
-are clean and match fetched `origin/main`. The main-paper update changes text,
-bibliography and figure assets; the supplement changes `main.tex`. This was a
-synchronisation only: no new content/figure verification or compilation was
-performed. Earlier verification below retains its dated revision scope.
+from `04a2301` to **`af285e3c1f492208a3848e951891ca37a44b88f4`**. The approved
+Delta revisions were subsequently pushed as recorded below.
 
 The ongoing review prepares the main
 paper for the final supervisor's feedback, with emphasis on accessible terminology
 and Shane's concern about repetitive, generic or overly qualified prose.
 
 [Resources](../resources.md) records references; [context README](../README.md)
-records current priorities. The user implements text changes; no manuscript edits,
-new compilation or push was performed. Historical branch/approval records below
-apply only to their dated revisions.
+records current priorities. Historical branch and approval records apply only
+to their dated revisions.
 
 ## Delta p=0.5 numerical refresh (2026-12-04)
 
-**Analysis refresh executed/validated; text and asset updates pending.** Review
-against paper `84d27ee` / supplement `af285e3`. The impact check reproduced the
+Both GitHub repositories have the annotated recovery tag
+`pre-delta-p05-2026-12-04`. The tagged targets were verified remotely at main
+paper `84d27ee` and supplement `af285e3`.
+
+**Approved and pushed to GitHub `main`; Overleaf pull pending.** Main paper
+`f76c035a875d39e2f08f6e7044a91a46b186ae26` and supplement
+`75466839c306eecfcdccedd400dffe50ee1cf0c8` were verified remotely. Both clean
+proposals compiled. The final main-paper source also trims trailing spaces
+from five revised paragraphs. The impact check reproduced the
 p=1 summaries before comparing p=0.5. The full refresh regenerated all seven
 topic reports and notebooks. See
 [experiment evidence](../workflow/experiments.md#full-p05-manuscript-analysis-refresh-2026-12-04).
 
 - Implemented/executed/validated: Delta schematic source/config/tests and canonical
   PNG/report/notebook use p=0.5; user retained Eddy 2191 / Day 7923.
-- Pending user text/assets: Methods exponent -1/2 (epsilon inside), Figure 2
-  caption/asset (3.4 km tilt; 13.5 km projected extent), and release references.
-- Pending: abstract/key-point/results/conclusion median values (AE 19.3 km,
+- Implemented: Methods exponent -1/2 (epsilon inside), PCA coordinate scaling,
+  Figure 2 caption/asset (3.4 km tilt; 13.5 km projected extent), and release references.
+- Implemented: abstract/key-point/results/conclusion median values (AE 19.3 km,
   CE 15.9 km), normalised medians, tail fractions, directional sample counts,
   regional bearings/percentages, PV-direction samples and fractions, alignment
   scores, environmental R² and composite values/intervals.
@@ -38,17 +41,21 @@ topic reports and notebooks. See
   PNGs. Figures 1/3/7–9 are byte-identical to the archived p=1 versions.
 - Validated: the Figure 11 layer- and surface-contrast results use the same 6,321
   days. The background report gives the matched sensitivity and intervals.
-- Pending user review: main-paper numeric statements and figure replacements,
-  supplementary method cross-references and code/data references after publication.
+- Review evidence: [main-paper latexdiff](outputs/delta-p05-review-20261204/main-paper-latexdiff.pdf),
+  [supplement latexdiff](outputs/delta-p05-review-20261204/supplement-latexdiff.pdf), and
+  [source and numerical review guide](outputs/delta-p05-review-20261204/review-guide.md).
+  Each PDF uses the proposed bibliography. The main-paper PDF shows the 11 revised
+  figures. The pushed versions use the exact formula in Table S1 and “weighted
+  principal-axis fit” in the main-paper caption, as agreed after PDF review.
+  `validation.json` records the review compilation and figure checks.
 
 Subsequent user-authorised release preparation is complete: source `95f0cc3`,
 tag `v0.2.0` pushed, reserved software DOI `10.5281/zenodo.24812116` and data
-v1.1.0 DOI `10.5281/zenodo.24812121` embedded in verified packages. Watched Mac
-Zenodo publication/public-download verification remain pending; these DOIs are
-not yet verified published. Update manuscript release references when publication
-is confirmed. New package descriptions/references include Nencioli et al. (2010)
-and precise generating source; the manuscript's equation/figure refresh is still
-pending. Handoff/evidence are in the Delta evaluation record.
+v1.1.0 DOI `10.5281/zenodo.24812121` embedded in verified packages.
+Reg reported the Zenodo uploads and asked us to proceed with both version DOIs
+while the dataset upload finishes. Public-download verification is pending.
+Both review bibliographies use the supplied DOIs. Nencioli et al. (2010) remains
+cited in the detection text. Release evidence is in the Delta evaluation record.
 
 ## AGU Supporting Information format (2026-12-02)
 
